@@ -1,0 +1,73 @@
+PHASE 5 — SMART FEATURES & POLISH
+Status: COMPLETE
+========================================================================
+
+PURE-JAVA ALGORITHMS (all JVM-tested)
+  app/src/main/java/com/smartwallet/ml/SmsParser.java              (bank/UPI SMS -> txn; 24 JVM checks)
+  app/src/main/java/com/smartwallet/ml/VoiceCommandParser.java     (spoken expense -> amount/merchant/category; 18 checks)
+  app/src/main/java/com/smartwallet/ml/AnomalyDetector.java        (z-score per-category outliers; 8 checks)
+  app/src/main/java/com/smartwallet/ml/HealthScoreCalculator.java  (0-100 financial health; 8 checks)
+
+SMS AUTO-IMPORT (opt-in)
+  app/src/main/java/com/smartwallet/receivers/SmsTransactionReceiver.java  (@AndroidEntryPoint; creates PENDING drafts)
+  app/src/main/java/com/smartwallet/util/SmsComponentToggle.java           (runtime enable via setComponentEnabledSetting)
+  ExpenseEntity: + boolean pending
+  ExpenseDao: + getPendingDrafts, getPendingCount, confirmDraft, getLatestSync
+
+DRAFTS REVIEW
+  app/src/main/java/com/smartwallet/ui/drafts/DraftsViewModel.java, DraftAdapter.java, DraftsActivity.java
+  res/layout/activity_drafts.xml, item_draft.xml
+  ExpenseRepository: + getPendingDrafts, getPendingCount, confirmDraft
+
+HOME-SCREEN WIDGET
+  app/src/main/java/com/smartwallet/widgets/QuickAddWidgetProvider.java  (RemoteViews + Hilt EntryPoint, last-expense summary)
+  app/src/main/java/com/smartwallet/widgets/WidgetAddActivity.java       (transparent trampoline -> scan flow)
+  res/layout/widget_quick_add.xml (upgraded), res/xml/quick_add_widget_info.xml
+
+VOICE ENTRY
+  app/src/main/java/com/smartwallet/ui/dashboard/VoiceAddActivity.java   (SpeechRecognizer + mic permission flow)
+  res/layout/activity_voice_add.xml, res/drawable/ic_mic.xml
+
+DASHBOARD INSIGHTS + GAMIFICATION
+  app/src/main/java/com/smartwallet/data/repository/InsightsRepository.java  (health score + anomalies off main thread)
+  ui/dashboard/DashboardViewModel.java  (+ health/anomaly/streak/draft-count LiveData)
+  ui/dashboard/DashboardFragment.java   (+ insight card observers, voice/drafts entry points)
+  res/layout/fragment_dashboard.xml     (+ drafts banner, health-score/streak/voice card, anomaly line)
+  ExpenseDao: + getCategoryTotalsInRangeSync ; BudgetDao: + getAllEnabledSync
+
+GEOFENCING (opt-in)
+  app/src/main/java/com/smartwallet/services/GeofenceTransitionReceiver.java  (@AndroidEntryPoint, exit-prompt)
+  app/src/main/java/com/smartwallet/services/GeofenceRegistrar.java           (registers frequent-merchant fences)
+  build.gradle: + play-services-location:21.2.0
+
+NOTIFICATIONS
+  app/src/main/java/com/smartwallet/util/NotificationHelper.java   (7 channels + builder, honors POST_NOTIFICATIONS)
+  SmartWalletApp: createChannels() on startup
+  res/drawable/ic_notification.xml
+
+FEATURE PREFS / SETTINGS
+  app/src/main/java/com/smartwallet/data/local/FeaturePrefs.java   (opt-ins, quiet hours, streak tracking)
+  ui/settings/SettingsViewModel.java, SettingsActivity.java        (+ SMS/geofence/budget-alert switches)
+  res/layout/content_settings.xml (+ Smart features card)
+
+MANIFEST
+  Registered: VoiceAddActivity, WidgetAddActivity, DraftsActivity, GeofenceTransitionReceiver
+  SMS receiver remains android:enabled="false" (runtime opt-in)
+
+TESTS ADDED (JUnit)
+  app/src/test/java/com/smartwallet/ml/SmsParserTest.java               (17)
+  app/src/test/java/com/smartwallet/ml/VoiceCommandParserTest.java      (8)
+  app/src/test/java/com/smartwallet/ml/AnomalyDetectorTest.java         (6)
+  app/src/test/java/com/smartwallet/ml/HealthScoreCalculatorTest.java   (6)
+
+VERIFICATION
+  - 185 JVM checks pass (127 prior + SMS 24 + Voice 18 + Anomaly 8 + Health 8).
+  - Brace/paren balance, R.string, layout-ID, and XML well-formedness verified on all new files.
+  - All new repos/ViewModels inject cleanly (FeaturePrefs/InsightsRepository @Inject; DAOs from AppModule).
+  - Full Android build NOT runnable in sandbox (no SDK). First Android Studio sync is the compile gate;
+    watch the new GMS location dependency resolving and the widget Hilt EntryPoint.
+
+NOTES
+  - SMS drafts are PENDING and require explicit user confirmation in the Drafts screen; never auto-confirmed.
+  - Only DEBIT messages become drafts; OTP/promo/balance/collect-request messages are ignored by SmsParser.
+  - Geofencing needs background-location permission, prompted with rationale before GeofenceRegistrar.register().

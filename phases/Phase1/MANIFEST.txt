@@ -1,0 +1,93 @@
+# Phase 1 — File Manifest
+#
+# Authoritative list of files added or modified during Phase 1.
+# Paths are relative to the project root (SmartWalletPro/).
+# This file is the source of truth for the doc-only phase split.
+
+[BUILD CONFIGURATION]
+build.gradle
+settings.gradle
+gradle.properties
+app/build.gradle
+app/src/main/AndroidManifest.xml
+
+[APPLICATION SHELL]
+app/src/main/java/com/smartwallet/SmartWalletApp.java
+
+[ML & PROCESSING — VERIFIED 78/78 TESTS PASSING]
+app/src/main/java/com/smartwallet/ml/ParsedReceipt.java
+app/src/main/java/com/smartwallet/ml/ReceiptParser.java
+app/src/main/java/com/smartwallet/ml/ReceiptScanner.java
+app/src/main/java/com/smartwallet/ml/CategoryClassifier.java
+
+[DATA LAYER — ENTITIES]
+app/src/main/java/com/smartwallet/data/local/entity/ExpenseEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/CategoryEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/AccountEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/BudgetEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/SavingsGoalEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/SavingsContributionEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/RecurringRuleEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/SplitGroupEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/SplitShareEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/TagEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/ExpenseTagCrossRef.java
+app/src/main/java/com/smartwallet/data/local/entity/MerchantRuleEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/ShoppingListEntity.java
+app/src/main/java/com/smartwallet/data/local/entity/ShoppingItemEntity.java
+
+[DATA LAYER — DAOs]
+app/src/main/java/com/smartwallet/data/local/dao/ExpenseDao.java
+app/src/main/java/com/smartwallet/data/local/dao/CategoryDao.java
+app/src/main/java/com/smartwallet/data/local/dao/AccountDao.java
+app/src/main/java/com/smartwallet/data/local/dao/BudgetDao.java
+app/src/main/java/com/smartwallet/data/local/dao/SavingsDao.java
+app/src/main/java/com/smartwallet/data/local/dao/RecurringRuleDao.java
+app/src/main/java/com/smartwallet/data/local/dao/SplitDao.java
+app/src/main/java/com/smartwallet/data/local/dao/TagDao.java
+app/src/main/java/com/smartwallet/data/local/dao/MerchantRuleDao.java
+app/src/main/java/com/smartwallet/data/local/dao/ShoppingDao.java
+
+[DATA LAYER — QUERY PROJECTIONS]
+app/src/main/java/com/smartwallet/data/model/AccountBalance.java
+app/src/main/java/com/smartwallet/data/model/CategoryTotal.java
+app/src/main/java/com/smartwallet/data/model/DailyTotal.java
+app/src/main/java/com/smartwallet/data/model/MemberBalance.java
+app/src/main/java/com/smartwallet/data/model/MerchantTotal.java
+app/src/main/java/com/smartwallet/data/model/SavingsGoalWithProgress.java
+app/src/main/java/com/smartwallet/data/model/ShoppingListSummary.java
+
+[DATABASE]
+app/src/main/java/com/smartwallet/data/local/ExpenseDatabase.java
+app/src/main/java/com/smartwallet/data/local/DbSeeder.java
+app/src/main/java/com/smartwallet/data/local/converter/Converters.java
+
+[REPOSITORIES]
+app/src/main/java/com/smartwallet/data/repository/ExpenseRepository.java
+
+[DEPENDENCY INJECTION]
+app/src/main/java/com/smartwallet/di/AppModule.java
+
+[SECURITY]
+app/src/main/java/com/smartwallet/security/PassphraseProvider.java
+
+[UTILITIES]
+app/src/main/java/com/smartwallet/util/MoneyUtil.java
+app/src/main/java/com/smartwallet/util/DateUtil.java
+
+[UI STUBS — FILLED DURING PHASE 2]
+app/src/main/java/com/smartwallet/ui/MainActivity.java
+app/src/main/java/com/smartwallet/ui/auth/AuthActivity.java
+app/src/main/java/com/smartwallet/ui/auth/PinLockActivity.java
+app/src/main/java/com/smartwallet/ui/expenses/ExpenseDetailActivity.java
+app/src/main/java/com/smartwallet/ui/scan/ScanActivity.java
+app/src/main/java/com/smartwallet/ui/settings/SettingsActivity.java
+
+[RECEIVERS — FILLED DURING LATER PHASES]
+app/src/main/java/com/smartwallet/receivers/BootCompletedReceiver.java
+app/src/main/java/com/smartwallet/receivers/SmsTransactionReceiver.java
+
+[UNIT TESTS — JVM, JUnit 4]
+app/src/test/java/com/smartwallet/ml/ReceiptParserTest.java
+app/src/test/java/com/smartwallet/ml/CategoryClassifierTest.java
+app/src/test/java/com/smartwallet/util/MoneyUtilTest.java

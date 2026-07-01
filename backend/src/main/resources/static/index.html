@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Wallet Pro</title>
+    <script>
+        // Check local database state for active user session
+        function checkSession() {
+            const dbStr = localStorage.getItem("sw_db");
+            if (dbStr) {
+                try {
+                    const db = JSON.parse(dbStr);
+                    if (db && db.activeUser) {
+                        window.location.replace("./dashboard.html");
+                        return;
+                    }
+                } catch (e) {
+                    console.error("Error parsing db", e);
+                }
+            }
+            window.location.replace("./login.html");
+        }
+        window.addEventListener('DOMContentLoaded', checkSession);
+    </script>
+</head>
+<body style="background-color: #faf9ff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
+    <div style="text-align: center; color: #003d9b;">
+        <h2>Connecting to Smart Wallet Pro...</h2>
+        <p style="color: #737685; font-size: 14px;">Preparing secure environment</p>
+    </div>
+</body>
+</html>

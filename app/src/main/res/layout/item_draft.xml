@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.SmartWallet.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/text_merchant" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Merchant" android:textColor="@color/on_surface" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/text_source" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:text="From SMS" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
+            </LinearLayout>
+            <TextView android:id="@+id/text_amount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="₹0" android:textColor="@color/on_surface" android:textSize="18sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:gravity="end" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_discard" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/draft_discard" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_confirm" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:text="@string/draft_confirm" app:backgroundTint="@color/primary" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

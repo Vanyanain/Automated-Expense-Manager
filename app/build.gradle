@@ -1,0 +1,179 @@
+plugins {
+    id 'com.android.application'
+    id 'dagger.hilt.android.plugin'
+    id 'androidx.navigation.safeargs'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
+}
+
+android {
+    namespace 'com.smartwallet'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.smartwallet"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "com.smartwallet.HiltTestRunner"
+        vectorDrawables { useSupportLibrary true }
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += [
+                    "room.schemaLocation": "$projectDir/schemas".toString(),
+                    "room.incremental"   : "true"
+                ]
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-DEBUG"
+            minifyEnabled false
+            // Local emulator -> host machine is 10.0.2.2. Override per developer.
+            buildConfigField "String", "API_BASE_URL", "\"http://10.0.2.2:8080/\""
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug // replace with release signing in CI
+            // Set this to your deployed Azure App Service URL.
+            buildConfigField "String", "API_BASE_URL", "\"https://smartwallet-api.azurewebsites.net/\""
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/AL2.0', 'META-INF/LGPL2.1',
+                'META-INF/DEPENDENCIES', 'META-INF/LICENSE',
+                'META-INF/LICENSE.txt', 'META-INF/NOTICE',
+                'META-INF/NOTICE.txt'
+            ]
+        }
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+}
+
+dependencies {
+    // AndroidX core
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // Lifecycle (MVVM)
+    implementation "androidx.lifecycle:lifecycle-viewmodel:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-common-java8:$lifecycle_version"
+
+    // Navigation
+    implementation "androidx.navigation:navigation-fragment:$nav_version"
+    implementation "androidx.navigation:navigation-ui:$nav_version"
+
+    // Room + SQLCipher for encrypted local DB
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+    implementation "androidx.room:room-rxjava3:$room_version"
+    implementation "net.zetetic:sqlcipher-android:$sqlcipher_version"
+    implementation 'androidx.sqlite:sqlite:2.4.0'
+
+    // Hilt DI
+    implementation "com.google.dagger:hilt-android:$hilt_version"
+    annotationProcessor "com.google.dagger:hilt-compiler:$hilt_version"
+    implementation 'androidx.hilt:hilt-work:1.1.0'
+    annotationProcessor 'androidx.hilt:hilt-compiler:1.1.0'
+
+    // Firebase Auth (Email/Password + Google Sign-In)
+    implementation platform("com.google.firebase:firebase-bom:$firebase_bom_version")
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.android.gms:play-services-auth:21.0.0'
+    implementation 'com.google.android.gms:play-services-location:21.2.0'
+
+    // ML Kit (on-device text recognition + barcode)
+    implementation "com.google.mlkit:text-recognition:$mlkit_text_version"
+    implementation "com.google.mlkit:text-recognition-devanagari:$mlkit_text_version"
+    implementation "com.google.mlkit:barcode-scanning:$mlkit_barcode_version"
+    implementation 'com.google.mlkit:smart-reply:17.0.4'
+    implementation 'com.google.mlkit:language-id:17.0.6'
+
+    // CameraX
+    implementation "androidx.camera:camera-core:$camerax_version"
+    implementation "androidx.camera:camera-camera2:$camerax_version"
+    implementation "androidx.camera:camera-lifecycle:$camerax_version"
+    implementation "androidx.camera:camera-view:$camerax_version"
+    implementation "androidx.camera:camera-extensions:$camerax_version"
+
+    // Charts
+    implementation "com.github.PhilJay:MPAndroidChart:$mpchart_version"
+
+    // Networking (for Azure backend calls — exchange rates, optional cloud backup)
+    implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
+    implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
+    implementation "com.google.code.gson:gson:$gson_version"
+
+    // Images
+    implementation "com.github.bumptech.glide:glide:$glide_version"
+    annotationProcessor "com.github.bumptech.glide:compiler:$glide_version"
+
+    // WorkManager
+    implementation "androidx.work:work-runtime:$work_version"
+
+    // Security
+    implementation "androidx.biometric:biometric:$biometric_version"
+    implementation "androidx.security:security-crypto:$security_crypto_version"
+
+    // PDF + Excel for reports/exports
+    implementation "com.itextpdf:itext7-core:$itext_version"
+    implementation "org.apache.poi:poi-ooxml:$poi_version"
+
+    // Logging
+    implementation "com.jakewharton.timber:timber:$timber_version"
+
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.10.0'
+    testImplementation 'org.mockito:mockito-inline:5.2.0'
+    testImplementation 'androidx.arch.core:core-testing:2.2.0'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
+    testImplementation 'com.google.truth:truth:1.3.0'
+
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.5.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation "com.google.dagger:hilt-android-testing:$hilt_version"
+    androidTestAnnotationProcessor "com.google.dagger:hilt-android-compiler:$hilt_version"
+    androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
+    androidTestImplementation "androidx.room:room-testing:$room_version"
+    androidTestImplementation "androidx.work:work-testing:$work_version"
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Smart Wallet Pro - Security & Privacy</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#d8e2ff",
+                        "on-tertiary-fixed": "#3d0600",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#002113",
+                        "on-secondary-fixed-variant": "#005235",
+                        "outline": "#737685",
+                        "tertiary": "#851800",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "on-background": "#051a3e",
+                        "surface-container-highest": "#d8e2ff",
+                        "secondary-fixed-dim": "#71dba6",
+                        "surface-tint": "#0c56d0",
+                        "inverse-surface": "#1d3054",
+                        "surface": "#faf9ff",
+                        "primary-fixed": "#dae2ff",
+                        "primary": "#003d9b",
+                        "inverse-primary": "#b2c5ff",
+                        "surface-container-high": "#e1e8ff",
+                        "on-primary-container": "#c4d2ff",
+                        "tertiary-fixed": "#ffdad2",
+                        "outline-variant": "#c3c6d6",
+                        "primary-container": "#0052cc",
+                        "on-tertiary-container": "#ffc6b9",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#faf9ff",
+                        "secondary-fixed": "#8df7c1",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-container": "#b02300",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#8af5be",
+                        "on-secondary-container": "#00714b",
+                        "on-primary-fixed": "#001848",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-container": "#e9edff",
+                        "on-surface": "#051a3e",
+                        "surface-dim": "#ccdaff",
+                        "on-primary": "#ffffff",
+                        "background": "#faf9ff",
+                        "secondary": "#006c47",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#8b1a00",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb4a3"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "gutter": "12px",
+                        "container-margin": "16px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    fontFamily: {
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["JetBrains Mono"],
+                        "body-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #006c47;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(20px);
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen pb-32">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 glass-header bg-surface/80 border-b border-outline-variant/30">
+        <div class="flex items-center gap-3">
+            <button onclick="window.location.href='./settings.html'" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/10">
+                <span class="material-symbols-outlined text-primary">arrow_back</span>
+            </button>
+            <h1 class="font-title-md text-title-md text-primary">Security & Privacy</h1>
+        </div>
+        <button onclick="window.location.href='./settings.html'" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/10">
+            <span class="material-symbols-outlined text-primary">settings</span>
+        </button>
+    </header>
+
+    <main class="pt-20 px-container-margin flex flex-col gap-lg max-w-md mx-auto">
+        <!-- Section 1: Access Control -->
+        <section class="flex flex-col gap-sm">
+            <h2 class="font-label-caps text-label-caps text-on-surface-variant px-xs uppercase tracking-widest">Access Control</h2>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant/30 overflow-hidden shadow-sm">
+                <!-- Biometric Lock -->
+                <div class="flex items-center justify-between p-md">
+                    <div class="flex items-center gap-md">
+                        <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">fingerprint</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-medium">Biometric Lock</p>
+                            <p class="text-body-sm text-on-surface-variant">FaceID or Fingerprint</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="bioToggleMobile" checked class="sr-only toggle-checkbox" type="checkbox"/>
+                        <div class="w-11 h-6 bg-outline-variant rounded-full toggle-label transition-colors duration-200 ease-in-out">
+                            <div class="absolute left-[2px] top-[2px] bg-white w-5 h-5 rounded-full toggle-dot shadow-sm transform transition-transform duration-200 ease-in-out"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- PIN Lock config toggle -->
+                <div class="flex items-center justify-between p-md">
+                    <div class="flex items-center gap-md">
+                        <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">pin</span>
+                        </div>
+                        <div>
+                            <p class="font-body-lg text-on-surface font-medium">App PIN Lock</p>
+                            <p class="text-body-sm text-on-surface-variant">Require PIN on startup</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input id="pinToggleMobile" class="sr-only toggle-checkbox" type="checkbox" onchange="togglePinMobileCheckbox(this.checked)"/>
+                        <div class="w-11 h-6 bg-outline-variant rounded-full toggle-label transition-colors duration-200 ease-in-out">
+                            <div class="absolute left-[2px] top-[2px] bg-white w-5 h-5 rounded-full toggle-dot shadow-sm transform transition-transform duration-200 ease-in-out"></div>
+                        </div>
+                    </label>
+                </div>
+                
+                <!-- PIN Input -->
+                <div id="pinMobileInputContainer" class="hidden p-md bg-surface-container-low space-y-sm">
+                    <input id="pinMobileValue" type="password" maxlength="4" placeholder="••••" class="w-full bg-surface border border-outline-variant rounded-lg p-sm font-mono text-center tracking-widest text-lg"/>
+                    <button onclick="savePinMobile()" class="w-full py-2 bg-primary text-white font-label-caps text-label-caps rounded-lg">Lock PIN</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Advanced Encryption -->
+        <section class="flex flex-col gap-sm">
+            <h2 class="font-label-caps text-label-caps text-on-surface-variant px-xs uppercase tracking-widest">Advanced Encryption</h2>
+            <div class="flex flex-col gap-md">
+                <!-- SQLCipher Database -->
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+                    <div class="flex items-start justify-between mb-md">
+                        <div class="flex items-center gap-md">
+                            <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-secondary-container">database</span>
+                            </div>
+                            <div>
+                                <p class="font-body-lg text-on-surface font-medium">SQLCipher Database</p>
+                                <div class="flex items-center gap-sm">
+                                    <div class="w-2 h-2 rounded-full bg-secondary"></div>
+                                    <p class="text-body-sm text-secondary font-bold">Active</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container p-sm rounded-lg border border-outline-variant/20 flex items-center justify-between">
+                        <code class="font-data-display text-[14px] text-on-surface-variant tracking-tighter">0xc4...d9a-encrypted</code>
+                        <span class="material-symbols-outlined text-on-surface-variant text-[18px]">content_copy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Wipe Protocol -->
+        <section class="flex flex-col gap-sm">
+            <h2 class="font-label-caps text-label-caps text-on-surface-variant px-xs uppercase tracking-widest">Protocol</h2>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm p-md">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col gap-xs pr-4">
+                        <p class="font-body-lg text-on-surface font-medium">Confidentiality Protocol</p>
+                        <p class="text-body-sm text-on-surface-variant">Wipe all local data upon 10 failed biometric attempts.</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input class="sr-only toggle-checkbox" type="checkbox"/>
+                        <div class="w-11 h-6 bg-outline-variant rounded-full toggle-label transition-colors duration-200 ease-in-out">
+                            <div class="absolute left-[2px] top-[2px] bg-white w-5 h-5 rounded-full toggle-dot shadow-sm transform transition-transform duration-200 ease-in-out"></div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-8 pt-2 bg-surface dark:bg-surface-dim shadow-md max-w-md mx-auto left-1/2 -translate-x-1/2 rounded-t-xl border-t border-outline-variant/30">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container scale-95 active:scale-90 transition-transform duration-150" href="./dashboard.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-caps text-label-caps">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container scale-95 active:scale-90 transition-transform duration-150" href="./history.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-caps text-label-caps">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container scale-95 active:scale-90 transition-transform duration-150" href="./scanner.html">
+            <span class="material-symbols-outlined">document_scanner</span>
+            <span class="font-label-caps text-label-caps">Scan</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container scale-95 active:scale-90 transition-transform duration-150" href="./insights.html">
+            <span class="material-symbols-outlined">analytics</span>
+            <span class="font-label-caps text-label-caps">Insights</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed rounded-xl px-4 py-1 scale-95 active:scale-90 transition-transform" href="./settings.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+            <span class="font-label-caps text-label-caps">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Core App Logic -->
+    <script src="./js/app.js"></script>
+    <script>
+        // Check session gate
+        const dbState = getDb();
+        if (!dbState || !dbState.activeUser) {
+            window.location.href = "./login.html";
+        }
+
+        // Initialize checkboxes
+        function initMobileSecurity() {
+            const db = getDb();
+            const toggle = document.getElementById("pinToggleMobile");
+            toggle.checked = db.pinLocked || false;
+            if (db.pinLocked) {
+                document.getElementById("pinMobileInputContainer").classList.remove("hidden");
+                document.getElementById("pinMobileValue").value = db.pinHash || "";
+            }
+        }
+
+        function togglePinMobileCheckbox(isChecked) {
+            const db = getDb();
+            db.pinLocked = isChecked;
+            if (isChecked) {
+                document.getElementById("pinMobileInputContainer").classList.remove("hidden");
+            } else {
+                document.getElementById("pinMobileInputContainer").classList.add("hidden");
+                db.pinHash = null;
+                alert("PIN gate disabled.");
+            }
+            saveDb(db);
+        }
+
+        function savePinMobile() {
+            const val = document.getElementById("pinMobileValue").value;
+            if (val && val.length === 4 && !isNaN(val)) {
+                const db = getDb();
+                db.pinLocked = true;
+                db.pinHash = val;
+                saveDb(db);
+                alert("Mobile PIN configuration saved!");
+            } else {
+                alert("Please specify a 4-digit code.");
+            }
+        }
+
+        initMobileSecurity();
+    </script>
+</body>
+</html>

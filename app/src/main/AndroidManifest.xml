@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Camera & storage for receipt scanning -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Network for cloud sync, exchange rates, Firebase Auth -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Biometric -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+
+    <!-- SMS parsing for UPI/bank transaction auto-import (opt-in) -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <!-- Location for geofencing merchant prompts (opt-in) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Audio for voice input -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Calendar integration -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- Scheduled work / alarms -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <application
+        android:name=".SmartWalletApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@drawable/ic_wallet"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_wallet"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SmartWallet"
+        tools:targetApi="33">
+
+        <!-- Splash / Auth entry -->
+        <activity
+            android:name=".ui.auth.AuthActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SmartWallet.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name=".ui.scan.ScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.expenses.ExpenseDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.auth.PinLockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true" />
+
+        <!-- Phase 4: advanced features hub + screens -->
+        <activity
+            android:name=".ui.more.MoreActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
+            android:name=".ui.groups.GroupsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.more.MoreActivity" />
+        <activity
+            android:name=".ui.groups.GroupDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.groups.GroupsActivity" />
+        <activity
+            android:name=".ui.goals.GoalsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.more.MoreActivity" />
+        <activity
+            android:name=".ui.subscriptions.SubscriptionsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.more.MoreActivity" />
+        <activity
+            android:name=".ui.shopping.ShoppingListsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.more.MoreActivity" />
+        <activity
+            android:name=".ui.shopping.ShoppingListDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.shopping.ShoppingListsActivity" />
+        <activity
+            android:name=".ui.reports.ReportsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.more.MoreActivity" />
+
+        <!-- Phase 5: voice entry + widget trampoline -->
+        <activity
+            android:name=".ui.dashboard.VoiceAddActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
+            android:name=".widgets.WidgetAddActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" />
+        <activity
+            android:name=".ui.drafts.DraftsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- File provider for sharing receipt images and exported reports -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- SMS receiver for transaction auto-import (opt-in) -->
+        <receiver
+            android:name=".receivers.SmsTransactionReceiver"
+            android:exported="true"
+            android:enabled="false">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Boot receiver for re-scheduling reminders -->
+        <receiver
+            android:name=".receivers.BootCompletedReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Geofence transition receiver (frequent-merchant prompts, opt-in) -->
+        <receiver
+            android:name=".services.GeofenceTransitionReceiver"
+            android:exported="false" />
+
+        <!-- Quick-add home screen widget -->
+        <receiver
+            android:name=".widgets.QuickAddWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_add_widget_info" />
+        </receiver>
+
+        <!-- Firebase Messaging service for push notifications -->
+        <service
+            android:name=".services.SmartWalletMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr,barcode" />
+
+        <!--
+            We supply WorkManager's configuration via SmartWalletApp
+            (Configuration.Provider) so @HiltWorker dependencies can be injected.
+            That requires removing the default on-demand initializer.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+    </application>
+</manifest>

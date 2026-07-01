@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Smart Wallet Pro - Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f1f3ff",
+                        "inverse-surface": "#1d3054",
+                        "tertiary-fixed-dim": "#ffb4a3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e9edff",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#006c47",
+                        "outline-variant": "#c3c6d6",
+                        "on-tertiary-fixed-variant": "#8b1a00",
+                        "on-tertiary-container": "#ffc6b9",
+                        "on-primary-container": "#c4d2ff",
+                        "primary-fixed": "#dae2ff",
+                        "on-primary-fixed": "#001848",
+                        "surface-tint": "#0c56d0",
+                        "on-surface-variant": "#434654",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#002113",
+                        "surface-variant": "#d8e2ff",
+                        "tertiary": "#851800",
+                        "surface-container-highest": "#d8e2ff",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#051a3e",
+                        "surface-bright": "#faf9ff",
+                        "primary-container": "#0052cc",
+                        "outline": "#737685",
+                        "surface-dim": "#ccdaff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary": "#003d9b",
+                        "background": "#faf9ff",
+                        "tertiary-fixed": "#ffdad2",
+                        "secondary-fixed-dim": "#71dba6",
+                        "on-surface": "#051a3e",
+                        "secondary-container": "#8af5be",
+                        "surface-container-high": "#e1e8ff",
+                        "secondary-fixed": "#8df7c1",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "surface": "#faf9ff",
+                        "on-secondary-container": "#00714b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#005235",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-container": "#b02300",
+                        "inverse-primary": "#b2c5ff",
+                        "on-tertiary-fixed": "#3d0600"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "container-margin": "16px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .transition-state {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-lg text-body-lg min-h-screen overflow-hidden">
+    <!-- Main Layout Wrapper -->
+    <div class="flex h-screen w-full">
+        <!-- Sidebar Navigation (Desktop View) / Mobile Drawer context -->
+        <aside class="w-64 bg-surface-container border-r border-outline-variant flex flex-col h-full z-40 shrink-0">
+            <!-- User Profile Section -->
+            <div class="p-lg flex flex-col items-center border-b border-outline-variant/30">
+                <div class="relative group cursor-pointer" onclick="window.location.href='./identity.html'">
+                    <div class="w-20 h-20 rounded-full border-2 border-primary-container p-1 mb-md">
+                        <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCciiSWEvpBKmc6eZWHP_x9xX_LAzW3uwFYovhNJBKP89l_uUxUNY2ro_-_TaqeCv_rWUGndpZ-6jhRckmhlSZpaC7wFyYzCqKJnt2ddY1Z5wIL-GGZDb9GRHuFUi9EQU5Gng6N6RocrSZWIRcOgL_ZISEsaUZbkmuFg699YQIkORJxMNEnRrV54Lg772S1Z259qeKY7sWCqgsiPLzmRwp-zac1rlMlF02aOcEnq08d8L0RfG5FWm7LXQGkmWr7xQsyKLHZqE-jfblK" alt="User portrait"/>
+                    </div>
+                    <div class="absolute bottom-1 right-1 bg-secondary w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface">
+                        <span class="material-symbols-outlined text-[14px] text-on-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    </div>
+                </div>
+                <h2 class="font-title-md text-title-md text-on-surface text-center" id="userEmailLbl">User Account</h2>
+                <p class="font-label-caps text-label-caps text-on-surface-variant cursor-pointer hover:underline" onclick="window.location.href='./identity.html'">KYC verified</p>
+            </div>
+            <!-- Navigation Items -->
+            <nav class="flex-1 p-md space-y-xs custom-scrollbar overflow-y-auto">
+                <button class="nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state bg-primary-container text-on-primary-container" id="security-tab-btn" onclick="switchTab('security')">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+                    <span class="font-title-md text-sm font-semibold">Security &amp; Privacy</span>
+                </button>
+                <button class="nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state text-on-surface-variant hover:bg-surface-variant/50" id="data-tab-btn" onclick="switchTab('data')">
+                    <span class="material-symbols-outlined">sync</span>
+                    <span class="font-title-md text-sm font-semibold">Data &amp; Cloud Sync</span>
+                </button>
+                <button class="nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state text-on-surface-variant hover:bg-surface-variant/50" id="accounts-tab-btn" onclick="switchTab('accounts')">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    <span class="font-title-md text-sm font-semibold">Manage Accounts</span>
+                </button>
+                <button class="nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state text-on-surface-variant hover:bg-surface-variant/50 text-red-600" onclick="triggerLogout()">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-title-md text-sm font-semibold">Log Out</span>
+                </button>
+            </nav>
+            <div class="p-md border-t border-outline-variant/30">
+                <button onclick="window.location.href='./dashboard.html'" class="w-full py-2 bg-primary text-white font-label-caps text-label-caps rounded-lg flex items-center justify-center gap-1 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined text-[16px]">home</span> Back to Home
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="flex-1 flex flex-col bg-surface overflow-hidden relative">
+            <header class="glass-header bg-surface/80 px-xl py-lg flex items-center justify-between border-b border-outline-variant/30">
+                <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight" id="panel-title">Security &amp; Privacy</h1>
+            </header>
+
+            <!-- Scrollable Content Canvas -->
+            <div class="flex-1 overflow-y-auto p-xl custom-scrollbar" id="content-canvas">
+                
+                <!-- 1. Security & Privacy View -->
+                <div class="space-y-lg" id="security-view">
+                    <!-- Access Control -->
+                    <section class="space-y-md">
+                        <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest px-xs">Access Control</h3>
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant/30">
+                            <!-- PIN Lock config toggle -->
+                            <div class="flex items-center justify-between p-lg">
+                                <div class="flex gap-md">
+                                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                        <span class="material-symbols-outlined">pin</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-title-md text-title-md">Enable App PIN Gate</p>
+                                        <p class="font-body-sm text-body-sm text-on-surface-variant">Require a 4-digit security PIN on startup</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input id="pinLockToggle" type="checkbox" onchange="togglePinGateCheckbox(this.checked)" class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <!-- Setup Pin Input -->
+                            <div id="pinSetupForm" class="hidden p-lg bg-surface-container-low/50 space-y-sm">
+                                <label class="font-label-caps text-[10px] text-on-surface-variant block">Configure 4-Digit Security PIN</label>
+                                <div class="flex gap-md items-center">
+                                    <input id="pinValueInput" type="password" maxlength="4" placeholder="••••" class="w-32 bg-surface border border-outline-variant rounded-lg p-sm font-mono text-center tracking-widest text-lg focus:ring-primary"/>
+                                    <button onclick="saveNewPin()" class="px-md py-2 bg-secondary text-white font-label-caps text-label-caps rounded-lg active:scale-95 transition-transform">
+                                        Lock PIN
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Advanced Encryption Information -->
+                    <section class="space-y-md">
+                        <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest px-xs">On-Device Security</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                            <!-- Local Database Encryption Card -->
+                            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg space-y-md">
+                                <div class="flex items-start justify-between">
+                                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-background">
+                                        <span class="material-symbols-outlined">database</span>
+                                    </div>
+                                    <span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-caps text-[10px]">ACTIVE</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-title-md text-title-md">SQLCipher Database</h4>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Transparent AES-256 block-level encryption protecting local transaction assets.</p>
+                                </div>
+                            </div>
+                            <!-- Secure Keystore keys -->
+                            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg space-y-md">
+                                <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-background">
+                                    <span class="material-symbols-outlined">key</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-title-md text-title-md">Hardware Keystore</h4>
+                                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Keys generated inside the device secure enclave using hardware cryptosecurity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 2. Data & Cloud Sync View (Hidden by Default) -->
+                <div class="hidden space-y-lg" id="data-view">
+                    <!-- Cloud Backup Manager (Phase 3/6 connection) -->
+                    <section class="space-y-md">
+                        <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest px-xs">Cloud Synchronization</h3>
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl space-y-md shadow-sm">
+                            <div class="flex items-center gap-lg">
+                                <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                                    <span class="material-symbols-outlined text-[36px]">cloud</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-headline-lg-mobile text-headline-lg-mobile">Azure Secure Sync</h4>
+                                    <p class="text-body-sm text-on-surface-variant">STATLESS DB BACKUP (Firebase User Scoped)</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-md pt-sm border-t border-outline-variant/30">
+                                <button onclick="triggerUploadBackup()" class="flex-1 py-2 bg-primary text-white font-label-caps text-label-caps rounded-lg active:scale-95 transition-transform flex items-center justify-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">cloud_upload</span> Upload Snapshot
+                                </button>
+                                <button onclick="triggerListBackups()" class="flex-1 py-2 border border-primary text-primary font-label-caps text-label-caps rounded-lg active:scale-95 transition-transform flex items-center justify-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">refresh</span> Refresh List
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Restore Backups List -->
+                    <section class="space-y-md">
+                        <h3 class="font-label-caps text-label-caps text-outline uppercase tracking-widest px-xs">Available Server Backups</h3>
+                        <div id="cloudBackupsList" class="space-y-xs">
+                            <p class="text-body-sm text-outline italic p-md bg-surface-container-lowest border border-outline-variant rounded-xl text-center">Click Refresh List to load backups from Azure cloud storage.</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 3. Accounts Management View (Hidden by Default) -->
+                <div class="hidden space-y-lg" id="accounts-view">
+                    <section class="space-y-md">
+                        <div class="flex justify-between items-center px-xs">
+                            <h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Active Accounts</h3>
+                            <button onclick="triggerAddAccount()" class="text-xs font-label-caps text-primary">ADD ACCOUNT</button>
+                        </div>
+                        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant/30" id="accountsListContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Core App Script -->
+    <script src="./js/app.js"></script>
+    <script>
+        // Check session gate
+        const dbState = getDb();
+        if (!dbState || !dbState.activeUser) {
+            window.location.href = "./login.html";
+        }
+
+        document.getElementById("userEmailLbl").innerText = dbState.activeUser.email;
+
+        // Init views status
+        function initSettingsScreen() {
+            const db = getDb();
+            // PIN status
+            const toggle = document.getElementById("pinLockToggle");
+            toggle.checked = db.pinLocked || false;
+            if (db.pinLocked) {
+                document.getElementById("pinSetupForm").classList.remove("hidden");
+                document.getElementById("pinValueInput").value = db.pinHash || "";
+            }
+        }
+
+        // View tabs switching
+        function switchTab(tab) {
+            const title = document.getElementById('panel-title');
+            const securityView = document.getElementById('security-view');
+            const dataView = document.getElementById('data-view');
+            const accountsView = document.getElementById('accounts-view');
+            
+            // Sync buttons classes
+            const btns = ["security", "data", "accounts"];
+            btns.forEach(b => {
+                const btnEl = document.getElementById(`${b}-tab-btn`);
+                if (b === tab) {
+                    btnEl.className = "nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state bg-primary-container text-on-primary-container";
+                } else {
+                    btnEl.className = "nav-item w-full flex items-center gap-md px-md py-sm rounded-xl transition-state text-on-surface-variant hover:bg-surface-variant/50";
+                }
+            });
+
+            // Hide views
+            securityView.classList.add('hidden');
+            dataView.classList.add('hidden');
+            accountsView.classList.add('hidden');
+
+            if (tab === 'security') {
+                title.innerText = "Security & Privacy";
+                securityView.classList.remove('hidden');
+            } else if (tab === 'data') {
+                title.innerText = "Data & Cloud Sync";
+                dataView.classList.remove('hidden');
+                triggerListBackups();
+            } else if (tab === 'accounts') {
+                title.innerText = "Manage Accounts";
+                accountsView.classList.remove('hidden');
+                loadAccountsTab();
+            }
+        }
+
+        // Setup PIN lock gate checkbox
+        function togglePinGateCheckbox(isChecked) {
+            const db = getDb();
+            db.pinLocked = isChecked;
+            if (isChecked) {
+                document.getElementById("pinSetupForm").classList.remove("hidden");
+            } else {
+                document.getElementById("pinSetupForm").classList.add("hidden");
+                db.pinHash = null;
+                alert("App PIN Gate disabled.");
+            }
+            saveDb(db);
+        }
+
+        function saveNewPin() {
+            const pinVal = document.getElementById("pinValueInput").value;
+            if (pinVal && pinVal.length === 4 && !isNaN(pinVal)) {
+                const db = getDb();
+                db.pinLocked = true;
+                db.pinHash = pinVal;
+                saveDb(db);
+                alert("Security PIN locked successfully!");
+            } else {
+                alert("Please enter a valid 4-digit numeric code.");
+            }
+        }
+
+        // Accounts Tab manager
+        function loadAccountsTab() {
+            const db = getDb();
+            const list = document.getElementById("accountsListContainer");
+            list.innerHTML = "";
+            db.accounts.forEach(acc => {
+                const isActive = db.activeAccountId === acc.id;
+                list.innerHTML += `
+                    <div class="flex items-center justify-between p-lg hover:bg-surface-container-low transition-state">
+                        <div class="flex items-center gap-md">
+                            <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+                            <div>
+                                <p class="font-title-md text-title-md font-semibold">${acc.name} (${acc.currency})</p>
+                                <p class="text-body-sm text-outline">Balance: ${acc.currency === 'INR' ? '₹' : '$'} ${acc.balance.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        ${isActive ? `
+                            <span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container font-label-caps text-[9px] rounded font-bold">ACTIVE</span>
+                        ` : `
+                            <button onclick="makeAccountActive('${acc.id}')" class="text-xs text-primary font-label-caps hover:underline">MAKE ACTIVE</button>
+                        `}
+                    </div>
+                `;
+            });
+        }
+
+        function makeAccountActive(accId) {
+            const db = getDb();
+            db.activeAccountId = accId;
+            saveDb(db);
+            loadAccountsTab();
+        }
+
+        function triggerAddAccount() {
+            const name = prompt("Enter new account name (e.g. ICICI Bank):");
+            if (!name) return;
+            const currency = prompt("Enter currency code (USD or INR):", "INR").toUpperCase();
+            const balStr = prompt("Enter starting balance:", "0");
+            if (name && (currency === 'USD' || currency === 'INR') && !isNaN(balStr)) {
+                const db = getDb();
+                db.accounts.push({
+                    id: "acc-" + Date.now(),
+                    name,
+                    balance: parseFloat(balStr),
+                    currency
+                });
+                saveDb(db);
+                loadAccountsTab();
+                alert("Account registered!");
+            }
+        }
+
+        // Backup uploads & restores
+        async function triggerUploadBackup() {
+            alert("Uploading encrypted JSON state snapshot to Spring Boot database...");
+            const meta = await uploadBackupCloud();
+            if (meta) {
+                triggerListBackups();
+            }
+        }
+
+        async function triggerListBackups() {
+            const container = document.getElementById("cloudBackupsList");
+            container.innerHTML = `<p class="text-body-sm text-outline italic text-center p-md">Contacting Azure Cloud storage...</p>`;
+            
+            const backups = await listBackupsCloud();
+            container.innerHTML = "";
+            if (backups.length === 0) {
+                container.innerHTML = `<p class="text-body-sm text-outline italic text-center p-md bg-surface-container-lowest border border-outline-variant rounded-xl">No cloud backup snapshots found for this user.</p>`;
+            } else {
+                backups.forEach(b => {
+                    const row = document.createElement("div");
+                    row.className = "flex justify-between items-center p-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm";
+                    row.innerHTML = `
+                        <div class="flex items-center gap-md">
+                            <span class="material-symbols-outlined text-secondary">cloud_done</span>
+                            <div>
+                                <h4 class="font-title-md text-sm font-semibold truncate max-w-[160px]">Backup #${b.backupId}</h4>
+                                <p class="text-[10px] text-outline font-mono">${b.uploadedAt || 'N/A'}</p>
+                            </div>
+                        </div>
+                        <button onclick="restoreBackupCloud('${b.backupId}')" class="px-sm py-1 bg-secondary text-white font-label-caps text-[10px] rounded hover:bg-secondary-container hover:text-on-secondary-container active:scale-95 transition-transform">
+                            RESTORE
+                        </button>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+        }
+
+        function triggerLogout() {
+            if (confirm("Are you sure you want to log out of your session?")) {
+                const db = getDb();
+                db.activeUser = null;
+                saveDb(db);
+                window.location.href = "./login.html";
+            }
+        }
+
+        // Initialize
+        initSettingsScreen();
+    </script>
+</body>
+</html>

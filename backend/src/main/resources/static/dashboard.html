@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <title>Smart Wallet Pro - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#8af5be",
+                        "on-secondary-container": "#00714b",
+                        "surface-bright": "#faf9ff",
+                        "inverse-surface": "#1d3054",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffc6b9",
+                        "surface-dim": "#ccdaff",
+                        "on-tertiary-fixed-variant": "#8b1a00",
+                        "on-surface": "#051a3e",
+                        "tertiary-fixed": "#ffdad2",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-variant": "#d8e2ff",
+                        "on-tertiary-fixed": "#3d0600",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container": "#e9edff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e1e8ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-background": "#051a3e",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#851800",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#faf9ff",
+                        "primary": "#003d9b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005235",
+                        "tertiary-fixed-dim": "#ffb4a3",
+                        "on-primary-container": "#c4d2ff",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-highest": "#d8e2ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-container-low": "#f1f3ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737685",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf9ff",
+                        "secondary-fixed": "#8df7c1",
+                        "primary-container": "#0052cc",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-container": "#b02300",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#71dba6",
+                        "secondary": "#006c47",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container-margin": "16px",
+                        "gutter": "12px"
+                    },
+                    fontFamily: {
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fab-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .torn-edge {
+            mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-lg text-on-surface min-h-screen pb-32">
+    <!-- TopAppBar -->
+    <header class="flex items-center justify-between px-md py-sm sticky top-0 z-40 w-full backdrop-blur-xl bg-surface/80 border-b border-outline-variant/30">
+        <div class="flex items-center gap-sm">
+            <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWYAvOMPm8kgTmqPTOsAIm22Ie4J5LWSuA64gxuZs4R-b2GcXdNueF1S_CCFAn5GX8R1ynubGb_nRfWgM7sjRHm6BZ9y5D9FcseFF6X7Y8uUo05V9gHRwi5xsCQYWZ2VnPsmfD7uIB_O-V_2npV0kLHEXuovwSjAEdJEE2QZ3hoFDBA04DUFUmc2b-iw2X0GEBEfPddf8vBJOQruTWJ0Sev3sQ1WrkeVS0V-UIC6p7N0VDFtHeBBIPEfRF7MNqoDLF18qNOIYxvEwI" alt="User Avatar"/>
+            </div>
+            <div>
+                <h1 class="font-title-md text-title-md font-bold text-primary">Smart Wallet Pro</h1>
+                <div class="flex items-center gap-1">
+                    <span class="text-[12px]" id="streakWidget">🔥 Streak Loading</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-sm">
+            <!-- Voice Input Button -->
+            <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-primary" onclick="openVoiceModal()" title="Voice Command">
+                <span class="material-symbols-outlined">mic</span>
+            </button>
+            <!-- SMS Import Button -->
+            <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-primary" onclick="openSmsModal()" title="SMS Import">
+                <span class="material-symbols-outlined">sms</span>
+            </button>
+            <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-primary" onclick="window.location.href='./history.html'">
+                <span class="material-symbols-outlined" data-icon="search">search</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="px-container-margin space-y-lg mt-sm max-w-lg mx-auto">
+        <!-- Balance Summary Card -->
+        <section class="relative overflow-hidden rounded-xl bg-primary p-lg text-on-primary shadow-lg">
+            <div class="relative z-10 space-y-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-label-caps text-label-caps opacity-80 uppercase tracking-widest" id="account-name-lbl">Total Assets</p>
+                        <!-- Selector dropdown to switch active accounts -->
+                        <select id="accountSelector" class="bg-primary text-white text-lg font-bold border-none rounded-lg p-1 mt-1 focus:ring-0 focus:outline-none cursor-pointer">
+                            <!-- Populated dynamically -->
+                        </select>
+                        <h2 class="font-display-lg text-display-lg mt-xs" id="balance-display">$ 0.00</h2>
+                        <p class="font-data-display text-body-sm opacity-70" id="secondary-balance-display">≈ ₹ 0.00</p>
+                    </div>
+                    <div class="bg-on-primary/10 rounded-lg p-xs flex gap-unit border border-white/10">
+                        <button id="toggleUSD" onclick="setCurrencyToggle('USD')" class="px-sm py-1 rounded-md text-[10px] font-bold uppercase transition-colors">USD</button>
+                        <button id="toggleINR" onclick="setCurrencyToggle('INR')" class="px-sm py-1 rounded-md text-[10px] font-bold uppercase transition-colors">INR</button>
+                    </div>
+                </div>
+                <div class="flex gap-lg items-center pt-md border-t border-on-primary/10">
+                    <div class="flex items-center gap-xs">
+                        <div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary-fixed text-sm" data-icon="arrow_downward">arrow_downward</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] opacity-70 uppercase font-bold">Income</p>
+                            <p class="font-data-display text-sm" id="income-summary">+$0.00</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-xs">
+                        <div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-error-container text-sm" data-icon="arrow_upward">arrow_upward</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] opacity-70 uppercase font-bold">Expenses</p>
+                            <p class="font-data-display text-sm" id="expense-summary">-$0.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative background element -->
+            <div class="absolute -right-12 -top-12 w-48 h-48 bg-on-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-secondary-container/10 rounded-full blur-2xl"></div>
+        </section>
+
+        <!-- Financial Health Score & Badges Summary -->
+        <section class="bg-surface-container-low border border-outline-variant p-md rounded-xl shadow-sm flex items-center justify-between">
+            <div class="space-y-1">
+                <span class="font-label-caps text-label-caps text-on-surface-variant">Financial Health</span>
+                <div class="flex items-baseline gap-2">
+                    <h3 class="font-display-lg text-[24px] text-primary" id="healthScoreDisplay">100</h3>
+                    <span class="text-xs text-secondary font-bold" id="healthStatusDisplay">Excellent</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-1 max-w-[180px]" id="badgesList">
+                <!-- Badges loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- Budget Progress Horizontal Scroll -->
+        <section class="space-y-sm">
+            <div class="flex justify-between items-center">
+                <h3 class="font-title-md text-title-md text-on-surface">Budget Progress</h3>
+                <button class="text-primary font-label-caps text-label-caps" onclick="window.location.href='./insights.html'">VIEW DETAILS</button>
+            </div>
+            <div class="flex overflow-x-auto gap-md hide-scrollbar -mx-container-margin px-container-margin py-2" id="budgetsContainer">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="space-y-sm">
+            <div class="flex justify-between items-center">
+                <h3 class="font-title-md text-title-md text-on-surface">Recent Transactions</h3>
+                <button class="text-primary font-label-caps text-label-caps" onclick="window.location.href='./history.html'">ALL HISTORY</button>
+            </div>
+            <div class="space-y-unit" id="recentTransactionsContainer">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Pending Verification / Receipt OCR Scan -->
+        <section class="space-y-sm">
+            <h3 class="font-title-md text-title-md text-on-surface">Pending Verification</h3>
+            <div class="relative bg-white border border-outline-variant rounded-xl p-md torn-edge shadow-sm cursor-pointer" onclick="window.location.href='./scanner.html'">
+                <div class="flex gap-md items-center">
+                    <div class="w-16 h-20 bg-surface-container rounded-sm overflow-hidden border border-outline-variant/30 grayscale opacity-50">
+                        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjGhdwC8fIdgH-Izziiv05Z_0CBI9AbYc5EJsxc25DrmzH7-vLhn_ze9zRGoIn4TeG0MGG7K6_i0gu15C09MGptxRaPA2bDlTiWQoSFnQtARAMWDxvQ7fT-aXbDCUJBuatzF8fiBcW-dhwjrbxkj-WuvwkOHDYRbp13j5fnqTg9P-s952Pwx0j-AOETaAz3CHfmNdOXJwJbAaOm3oSQJdmnDreRdjphKdy5KL7a1jP9x8sfRFmMQmj1UaHQLB4n-0nC-VxiCb1402o" alt="Receipt"/>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-xs">
+                            <span class="font-label-caps text-[10px] text-primary px-2 py-0.5 bg-primary/10 rounded">AUTOSCAN</span>
+                            <span class="font-body-sm text-xs text-outline">Just now</span>
+                        </div>
+                        <p class="font-title-md text-sm">Grocery Store Scan</p>
+                        <p class="font-data-display text-sm text-primary" id="autoscan-amount-est">Est. ₹2,850.00</p>
+                    </div>
+                    <span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Voice Input Overlay Modal -->
+    <div id="voiceModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-md hidden">
+        <div class="bg-surface w-full max-w-md rounded-2xl border border-outline-variant p-lg space-y-md flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined animate-pulse text-red-600">mic</span> Voice command parser
+                </h3>
+                <button class="text-outline hover:text-on-surface" onclick="closeVoiceModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <p class="text-body-sm text-on-surface-variant">Try speaking or typing: <i>"Add 500 rupees for coffee at Starbucks"</i> or <i>"spent 1200 on transport for Uber"</i>.</p>
+            <div class="flex flex-col gap-sm">
+                <textarea id="voiceInputText" class="w-full h-24 border border-outline-variant rounded-xl p-md bg-surface-container font-body-lg" placeholder="Type utterance or simulate voice text..."></textarea>
+                <!-- Wavy recording animation mock -->
+                <div class="flex justify-center items-center gap-1 h-8 opacity-70">
+                    <span class="w-1.5 h-6 bg-primary rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                    <span class="w-1.5 h-4 bg-primary rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                    <span class="w-1.5 h-8 bg-primary rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                    <span class="w-1.5 h-5 bg-primary rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                    <span class="w-1.5 h-2 bg-primary rounded-full animate-bounce" style="animation-delay: 0.5s"></span>
+                </div>
+            </div>
+            <button class="w-full h-12 bg-primary text-white rounded-xl font-title-md flex items-center justify-center gap-2 hover:bg-primary-container active:scale-[0.98] transition-all" onclick="analyzeVoiceUtterance()">
+                <span class="material-symbols-outlined">psychology</span> Analyze Utterance
+            </button>
+            <!-- Parsed Result Draft Preview -->
+            <div id="voiceDraftPreview" class="hidden bg-surface-container-low border border-outline-variant/50 rounded-xl p-md space-y-sm text-body-sm">
+                <h4 class="font-label-caps text-label-caps text-secondary font-bold">Auto-detected Draft</h4>
+                <div class="grid grid-cols-2 gap-xs">
+                    <div><span class="opacity-70">Merchant:</span> <strong id="voiceDraftMerchant">-</strong></div>
+                    <div><span class="opacity-70">Amount:</span> <strong id="voiceDraftAmount">-</strong></div>
+                    <div><span class="opacity-70">Category:</span> <strong id="voiceDraftCategory">-</strong></div>
+                    <div><span class="opacity-70">Type:</span> <strong id="voiceDraftType">-</strong></div>
+                </div>
+                <button class="w-full h-10 bg-secondary text-white rounded-lg font-title-md text-body-sm flex items-center justify-center gap-1 active:scale-[0.98] transition-all" onclick="saveVoiceTransaction()">
+                    <span class="material-symbols-outlined text-[18px]">check</span> Save to Wallet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMS Import Overlay Modal -->
+    <div id="smsModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-md hidden">
+        <div class="bg-surface w-full max-w-md rounded-2xl border border-outline-variant p-lg space-y-md flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600">sms</span> SMS Text Parser
+                </h3>
+                <button class="text-outline hover:text-on-surface" onclick="closeSmsModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <p class="text-body-sm text-on-surface-variant">Paste a transactional bank/UPI SMS (e.g. <i>"Dear Customer, your a/c is debited for INR 1800.00 on 12-Jun-26 by transfer to BESCOM"</i>).</p>
+            <textarea id="smsInputText" class="w-full h-32 border border-outline-variant rounded-xl p-md bg-surface-container font-mono text-[13px]" placeholder="Paste SMS here..."></textarea>
+            <button class="w-full h-12 bg-primary text-white rounded-xl font-title-md flex items-center justify-center gap-2 hover:bg-primary-container active:scale-[0.98] transition-all" onclick="analyzeSmsText()">
+                <span class="material-symbols-outlined">receipt_long</span> Parse Transaction
+            </button>
+            <!-- Parsed Result Draft Preview -->
+            <div id="smsDraftPreview" class="hidden bg-surface-container-low border border-outline-variant/50 rounded-xl p-md space-y-sm text-body-sm">
+                <h4 class="font-label-caps text-label-caps text-secondary font-bold">Parsed SMS Details</h4>
+                <div class="grid grid-cols-2 gap-xs">
+                    <div><span class="opacity-70">Merchant:</span> <strong id="smsDraftMerchant">-</strong></div>
+                    <div><span class="opacity-70">Amount:</span> <strong id="smsDraftAmount">-</strong></div>
+                    <div><span class="opacity-70">Type:</span> <strong id="smsDraftType">-</strong></div>
+                </div>
+                <button class="w-full h-10 bg-secondary text-white rounded-lg font-title-md text-body-sm flex items-center justify-center gap-1 active:scale-[0.98] transition-all" onclick="saveSmsTransaction()">
+                    <span class="material-symbols-outlined text-[18px]">check</span> Log Expense
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Log Modal -->
+    <div id="manualModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-md hidden">
+        <div class="bg-surface w-full max-w-md rounded-2xl border border-outline-variant p-lg space-y-md flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Log Transaction</h3>
+                <button class="text-outline hover:text-on-surface" onclick="closeManualModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="manualTxForm" class="space-y-md">
+                <div class="grid grid-cols-2 gap-md">
+                    <div>
+                        <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Type</label>
+                        <select id="txType" class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary">
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Category</label>
+                        <select id="txCategory" class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary">
+                            <option>Food & Drinks</option>
+                            <option>Transport</option>
+                            <option>Utilities</option>
+                            <option>Shopping</option>
+                            <option>Entertainment</option>
+                            <option>Health</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Merchant / Payer</label>
+                    <input id="txMerchant" type="text" required class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary"/>
+                </div>
+                <div class="grid grid-cols-2 gap-md">
+                    <div>
+                        <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Amount</label>
+                        <input id="txAmount" type="number" step="0.01" required class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary"/>
+                    </div>
+                    <div>
+                        <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Tax Deductible</label>
+                        <select id="txTax" class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary">
+                            <option value="false">No</option>
+                            <option value="true">Yes</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Notes</label>
+                    <input id="txNotes" type="text" class="w-full bg-surface border border-outline-variant rounded-lg p-sm focus:ring-primary"/>
+                </div>
+                <button type="submit" class="w-full h-12 bg-primary text-white rounded-xl font-title-md active:scale-95 transition-transform">
+                    Save Transaction
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 w-full z-40 flex justify-around items-center px-sm py-xs pb-safe bg-surface-container shadow-lg rounded-t-xl border-t border-outline-variant/30 max-w-lg left-1/2 -translate-x-1/2">
+        <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 transition-transform duration-150" href="./dashboard.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./history.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-caps text-[10px] mt-0.5">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./scanner.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Scan</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./insights.html">
+            <span class="material-symbols-outlined">leaderboard</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Analytics</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Settings</span>
+        </a>
+    </nav>
+
+    <!-- FAB Container -->
+    <div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-sm max-w-lg">
+        <!-- Sub-action buttons (Hidden by default) -->
+        <div class="flex flex-col items-center gap-sm opacity-0 translate-y-10 pointer-events-none transition-all duration-300" id="fab-actions">
+            <!-- Scan -->
+            <button onclick="window.location.href='./scanner.html'" class="w-12 h-12 rounded-full bg-surface-container-highest text-primary shadow-xl flex items-center justify-center border border-primary/20" title="Scan receipt">
+                <span class="material-symbols-outlined">receipt_long</span>
+            </button>
+            <!-- Manual -->
+            <button onclick="openManualModal()" class="w-12 h-12 rounded-full bg-surface-container-highest text-primary shadow-xl flex items-center justify-center border border-primary/20" title="Log manually">
+                <span class="material-symbols-outlined">edit_square</span>
+            </button>
+        </div>
+        <!-- Primary FAB -->
+        <button class="w-16 h-16 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center transform hover:scale-110 active:scale-95 fab-transition" id="main-fab">
+            <span class="material-symbols-outlined text-3xl" data-icon="add" id="fab-icon">add</span>
+        </button>
+    </div>
+
+    <!-- Script Imports -->
+    <script src="./js/app.js"></script>
+    <script>
+        // Gate check
+        const dbState = getDb();
+        if (!dbState || !dbState.activeUser) {
+            window.location.href = "./login.html";
+        }
+
+        // Global Active Currency Preference
+        let displayCurrency = "INR"; // Default matching accounts base
+        let cachedRates = { base: "INR", rates: { "USD": 0.012, "EUR": 0.011, "INR": 1.0 } };
+
+        // Load rates async from server
+        async function loadExchangeRates() {
+            cachedRates = await fetchRates("INR");
+        }
+        loadExchangeRates();
+
+        // 1. Render functions
+        function renderDashboard() {
+            const db = getDb();
+            
+            // Streak
+            const streakWidget = document.getElementById("streakWidget");
+            streakWidget.innerHTML = `🔥 <strong>${db.achievements.streak} Day Streak</strong>`;
+            
+            // Health Score
+            const healthScore = calculateHealthScore();
+            document.getElementById("healthScoreDisplay").innerText = healthScore;
+            const healthStatus = document.getElementById("healthStatusDisplay");
+            if (healthScore >= 80) {
+                healthStatus.innerText = "Excellent";
+                healthStatus.className = "text-xs text-secondary font-bold";
+            } else if (healthScore >= 50) {
+                healthStatus.innerText = "Fair";
+                healthStatus.className = "text-xs text-orange-500 font-bold";
+            } else {
+                healthStatus.innerText = "Critical Alert";
+                healthStatus.className = "text-xs text-red-600 font-bold";
+            }
+
+            // Badges
+            const badgesList = document.getElementById("badgesList");
+            badgesList.innerHTML = "";
+            (db.achievements.unlocked || []).forEach(badgeName => {
+                const badgeEl = document.createElement("span");
+                badgeEl.className = "px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded text-[9px] font-bold uppercase tracking-wider";
+                badgeEl.innerText = badgeName;
+                badgesList.appendChild(badgeEl);
+            });
+
+            // Account Selector
+            const accountSelector = document.getElementById("accountSelector");
+            const savedSelectedId = db.activeAccountId || "cash";
+            accountSelector.innerHTML = "";
+            db.accounts.forEach(acc => {
+                const option = document.createElement("option");
+                option.value = acc.id;
+                option.innerText = acc.name;
+                if (acc.id === savedSelectedId) option.selected = true;
+                accountSelector.appendChild(option);
+            });
+
+            // Available Balance
+            const currentAccount = db.accounts.find(a => a.id === savedSelectedId) || db.accounts[0];
+            let balanceInBase = currentAccount.balance;
+            let displaySymbol = displayCurrency === "INR" ? "₹" : "$";
+            
+            let finalBalanceValue = balanceInBase;
+            let secondaryBalanceValue = balanceInBase;
+            let secondarySymbol = "₹";
+
+            if (displayCurrency === "USD") {
+                // Convert from INR base to USD
+                finalBalanceValue = balanceInBase * (cachedRates.rates["USD"] || 0.012);
+                secondaryBalanceValue = balanceInBase; // INR fallback
+                secondarySymbol = "₹";
+            } else {
+                // Displaying INR
+                finalBalanceValue = balanceInBase;
+                secondaryBalanceValue = balanceInBase * (cachedRates.rates["USD"] || 0.012);
+                secondarySymbol = "$";
+            }
+
+            document.getElementById("balance-display").innerText = `${displaySymbol} ${finalBalanceValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById("secondary-balance-display").innerText = `≈ ${secondarySymbol} ${secondaryBalanceValue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+            // Sync Currency Toggles classes
+            if (displayCurrency === "USD") {
+                document.getElementById("toggleUSD").className = "bg-on-primary text-primary px-sm py-1 rounded-md text-[10px] font-bold uppercase shadow-sm";
+                document.getElementById("toggleINR").className = "px-sm py-1 rounded-md text-[10px] font-bold uppercase hover:bg-on-primary/20 transition-colors";
+            } else {
+                document.getElementById("toggleUSD").className = "px-sm py-1 rounded-md text-[10px] font-bold uppercase hover:bg-on-primary/20 transition-colors";
+                document.getElementById("toggleINR").className = "bg-on-primary text-primary px-sm py-1 rounded-md text-[10px] font-bold uppercase shadow-sm";
+            }
+
+            // Estimate autoscan currency label
+            document.getElementById("autoscan-amount-est").innerText = `Est. ${displaySymbol} ${(displayCurrency === "INR" ? 2850 : 34.50).toFixed(2)}`;
+
+            // Income / Expense Summaries
+            const currentMonthTransactions = db.expenses.filter(t => {
+                const date = new Date(t.date);
+                const now = new Date();
+                return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+            });
+
+            let incomeTotal = 0;
+            let expenseTotal = 0;
+            currentMonthTransactions.forEach(t => {
+                if (t.accountId === currentAccount.id) {
+                    if (t.type === "income") incomeTotal += t.amount;
+                    else expenseTotal += t.amount;
+                }
+            });
+
+            if (displayCurrency === "USD") {
+                incomeTotal *= (cachedRates.rates["USD"] || 0.012);
+                expenseTotal *= (cachedRates.rates["USD"] || 0.012);
+            }
+
+            document.getElementById("income-summary").innerText = `+${displaySymbol}${incomeTotal.toLocaleString(undefined, {maximumFractionDigits: 2})}`;
+            document.getElementById("expense-summary").innerText = `-${displaySymbol}${expenseTotal.toLocaleString(undefined, {maximumFractionDigits: 2})}`;
+
+            // Budgets Scroll
+            const budgetsContainer = document.getElementById("budgetsContainer");
+            budgetsContainer.innerHTML = "";
+            const categoryMap = {};
+            db.categories.forEach(cat => categoryMap[cat.name] = cat);
+
+            Object.keys(db.budgets).forEach(catName => {
+                const limit = db.budgets[catName];
+                const catObj = categoryMap[catName] || { icon: "payments", color: "blue" };
+                const spent = db.expenses.filter(t => t.category === catName && t.type !== "income" && t.accountId === currentAccount.id).reduce((sum, t) => sum + t.amount, 0);
+                
+                let displaySpent = spent;
+                let displayLimit = limit;
+                if (displayCurrency === "USD") {
+                    displaySpent *= (cachedRates.rates["USD"] || 0.012);
+                    displayLimit *= (cachedRates.rates["USD"] || 0.012);
+                }
+
+                const percent = Math.min(100, Math.round((spent / limit) * 100)) || 0;
+                
+                const card = document.createElement("div");
+                card.className = "min-w-[160px] flex-shrink-0 bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm";
+                card.innerHTML = `
+                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-sm text-primary">
+                        <span class="material-symbols-outlined" data-icon="${catObj.icon}">${catObj.icon}</span>
+                    </div>
+                    <p class="font-title-md text-sm text-on-surface-variant truncate">${catName}</p>
+                    <p class="font-data-display text-title-md text-primary">${displaySymbol}${Math.round(displaySpent)}<span class="text-xs text-outline font-normal"> / ${displaySymbol}${Math.round(displayLimit)}</span></p>
+                    <div class="w-full bg-surface-container-high h-1.5 rounded-full mt-md overflow-hidden">
+                        <div class="h-full rounded-full ${percent >= 100 ? 'bg-red-500' : 'bg-primary'}" style="width: ${percent}%"></div>
+                    </div>
+                `;
+                budgetsContainer.appendChild(card);
+            });
+
+            // Recent Transactions
+            const recentTransactionsContainer = document.getElementById("recentTransactionsContainer");
+            recentTransactionsContainer.innerHTML = "";
+            const recent = db.expenses.slice(0, 5);
+            if (recent.length === 0) {
+                recentTransactionsContainer.innerHTML = `<p class="text-body-sm text-outline italic p-md text-center">No transactions recorded yet.</p>`;
+            }
+            recent.forEach(t => {
+                const catObj = categoryMap[t.category] || { icon: "payments", color: "blue" };
+                let amtVal = t.amount;
+                if (displayCurrency === "USD") {
+                    amtVal *= (cachedRates.rates["USD"] || 0.012);
+                }
+                const formattedAmt = `${t.type === 'income' ? '+' : '-'}${displaySymbol}${amtVal.toFixed(2)}`;
+                const isAnomaly = t.anomaly ? `<span class="px-1.5 py-0.5 bg-red-100 text-red-700 text-[9px] font-bold rounded animate-pulse">ANOMALY</span>` : "";
+
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant rounded-xl active:bg-surface-variant/30 transition-colors";
+                row.innerHTML = `
+                    <div class="flex items-center gap-md truncate">
+                        <div class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined" data-icon="${catObj.icon}">${catObj.icon}</span>
+                        </div>
+                        <div class="truncate">
+                            <p class="font-title-md text-body-lg text-on-surface truncate flex items-center gap-1">
+                                ${t.merchant} ${isAnomaly}
+                            </p>
+                            <p class="font-body-sm text-body-sm text-outline">${t.category} • ${new Date(t.date).toLocaleDateString(undefined, {month: 'short', day: 'numeric'})}</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="font-data-display text-body-lg font-bold ${t.type === 'income' ? 'text-secondary' : 'text-on-surface'}">${formattedAmt}</p>
+                        <button onclick="deleteTxClick(${t.id})" class="text-[10px] text-red-500 hover:underline">Delete</button>
+                    </div>
+                `;
+                recentTransactionsContainer.appendChild(row);
+            });
+        }
+
+        // Account Selector event listener
+        document.getElementById("accountSelector").addEventListener("change", function(e) {
+            const db = getDb();
+            db.activeAccountId = e.target.value;
+            saveDb(db);
+            renderDashboard();
+        });
+
+        // Set currency toggle
+        function setCurrencyToggle(curr) {
+            displayCurrency = curr;
+            renderDashboard();
+        }
+
+        // Transaction Delete helper
+        function deleteTxClick(id) {
+            if (confirm("Are you sure you want to delete this transaction?")) {
+                deleteTransaction(id);
+                renderDashboard();
+            }
+        }
+
+        // 2. FAB Logic
+        const mainFab = document.getElementById('main-fab');
+        const fabActions = document.getElementById('fab-actions');
+        const fabIcon = document.getElementById('fab-icon');
+        let isFabOpen = false;
+
+        mainFab.addEventListener('click', () => {
+            isFabOpen = !isFabOpen;
+            if (isFabOpen) {
+                fabActions.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                fabIcon.style.transform = 'rotate(45deg)';
+                mainFab.classList.add('bg-tertiary');
+            } else {
+                fabActions.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                fabIcon.style.transform = 'rotate(0deg)';
+                mainFab.classList.remove('bg-tertiary');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (isFabOpen && !mainFab.contains(e.target) && !fabActions.contains(e.target)) {
+                isFabOpen = false;
+                fabActions.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                fabIcon.style.transform = 'rotate(0deg)';
+                mainFab.classList.remove('bg-tertiary');
+            }
+        });
+
+        // 3. Voice Command Parser Logic
+        let activeVoiceDraft = null;
+        function openVoiceModal() {
+            document.getElementById("voiceModal").classList.remove("hidden");
+            document.getElementById("voiceInputText").value = "";
+            document.getElementById("voiceDraftPreview").classList.add("hidden");
+            activeVoiceDraft = null;
+        }
+        function closeVoiceModal() {
+            document.getElementById("voiceModal").classList.add("hidden");
+        }
+        function analyzeVoiceUtterance() {
+            const text = document.getElementById("voiceInputText").value;
+            if (!text) {
+                alert("Please enter or dictate a sentence first.");
+                return;
+            }
+            const draft = parseVoiceCommand(text);
+            if (draft) {
+                activeVoiceDraft = draft;
+                document.getElementById("voiceDraftMerchant").innerText = draft.merchant;
+                document.getElementById("voiceDraftAmount").innerText = `₹ ${draft.amount.toFixed(2)}`;
+                document.getElementById("voiceDraftCategory").innerText = draft.category;
+                document.getElementById("voiceDraftType").innerText = draft.type;
+                document.getElementById("voiceDraftPreview").classList.remove("hidden");
+            } else {
+                alert("Could not extract a valid transaction. Try: 'add 500 rupees for coffee at Starbucks'");
+            }
+        }
+        function saveVoiceTransaction() {
+            if (activeVoiceDraft) {
+                const db = getDb();
+                const tx = {
+                    merchant: activeVoiceDraft.merchant,
+                    amount: activeVoiceDraft.amount,
+                    category: activeVoiceDraft.category,
+                    type: activeVoiceDraft.type,
+                    accountId: db.activeAccountId || "cash",
+                    date: new Date().toISOString(),
+                    taxDeductible: false,
+                    notes: "Logged via Voice"
+                };
+                addTransaction(tx);
+                closeVoiceModal();
+                renderDashboard();
+                alert("Voice transaction saved successfully!");
+            }
+        }
+
+        // 4. SMS Import Parser Logic
+        let activeSmsDraft = null;
+        function openSmsModal() {
+            document.getElementById("smsModal").classList.remove("hidden");
+            document.getElementById("smsInputText").value = "";
+            document.getElementById("smsDraftPreview").classList.add("hidden");
+            activeSmsDraft = null;
+        }
+        function closeSmsModal() {
+            document.getElementById("smsModal").classList.add("hidden");
+        }
+        function analyzeSmsText() {
+            const text = document.getElementById("smsInputText").value;
+            if (!text) {
+                alert("Please paste SMS body first.");
+                return;
+            }
+            const draft = parseSms(text);
+            if (draft) {
+                activeSmsDraft = draft;
+                document.getElementById("smsDraftMerchant").innerText = draft.merchant;
+                document.getElementById("smsDraftAmount").innerText = `₹ ${draft.amount.toFixed(2)}`;
+                document.getElementById("smsDraftType").innerText = draft.type;
+                document.getElementById("smsDraftPreview").classList.remove("hidden");
+            } else {
+                alert("Could not parse SMS. Ensure the SMS contains details like 'debited Rs 1000' or 'credited' with merchant name.");
+            }
+        }
+        function saveSmsTransaction() {
+            if (activeSmsDraft) {
+                const db = getDb();
+                const tx = {
+                    merchant: activeSmsDraft.merchant,
+                    amount: activeSmsDraft.amount,
+                    category: activeSmsDraft.type === "income" ? "Income" : "Utilities",
+                    type: activeSmsDraft.type,
+                    accountId: db.activeAccountId || "cash",
+                    date: new Date().toISOString(),
+                    taxDeductible: false,
+                    notes: "Logged via SMS Parse"
+                };
+                addTransaction(tx);
+                closeSmsModal();
+                renderDashboard();
+                alert("SMS transaction saved successfully!");
+            }
+        }
+
+        // 5. Manual Log Modal Logic
+        function openManualModal() {
+            document.getElementById("manualModal").classList.remove("hidden");
+            document.getElementById("manualTxForm").reset();
+        }
+        function closeManualModal() {
+            document.getElementById("manualModal").classList.add("hidden");
+        }
+        document.getElementById("manualTxForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const db = getDb();
+            const tx = {
+                merchant: document.getElementById("txMerchant").value,
+                amount: parseFloat(document.getElementById("txAmount").value),
+                category: document.getElementById("txCategory").value,
+                type: document.getElementById("txType").value,
+                accountId: db.activeAccountId || "cash",
+                date: new Date().toISOString(),
+                taxDeductible: document.getElementById("txTax").value === "true",
+                notes: document.getElementById("txNotes").value
+            };
+            addTransaction(tx);
+            closeManualModal();
+            renderDashboard();
+            alert("Transaction added successfully!");
+        });
+
+        // Initialize display
+        renderDashboard();
+    </script>
+</body>
+</html>

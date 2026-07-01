@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="receipt_images" path="receipts/" />
+    <cache-path name="cache_exports" path="exports/" />
+    <files-path name="exports" path="exports/" />
+    <external-files-path name="ext_receipts" path="receipts/" />
+</paths>

@@ -1,0 +1,6 @@
+target/
+*.class
+# Never commit credentials
+*serviceAccount*.json
+google-services.json
+application-local.yml

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Wallet Pro - Secure Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#d8e2ff",
+                    "surface-tint": "#0c56d0",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#b02300",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-fixed-dim": "#71dba6",
+                    "secondary-fixed": "#8df7c1",
+                    "tertiary-fixed": "#ffdad2",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#00714b",
+                    "secondary": "#006c47",
+                    "surface-bright": "#faf9ff",
+                    "surface-dim": "#ccdaff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#3d0600",
+                    "on-primary-container": "#c4d2ff",
+                    "secondary-container": "#8af5be",
+                    "tertiary-fixed-dim": "#ffb4a3",
+                    "surface": "#faf9ff",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#051a3e",
+                    "primary-container": "#0052cc",
+                    "outline-variant": "#c3c6d6",
+                    "surface-container-highest": "#d8e2ff",
+                    "on-tertiary-container": "#ffc6b9",
+                    "surface-container-low": "#f1f3ff",
+                    "surface-container": "#e9edff",
+                    "outline": "#737685",
+                    "primary": "#003d9b",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#851800",
+                    "on-surface-variant": "#434654",
+                    "on-background": "#051a3e",
+                    "on-secondary-fixed-variant": "#005235",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-tertiary-fixed-variant": "#8b1a00",
+                    "inverse-primary": "#b2c5ff",
+                    "on-error": "#ffffff",
+                    "background": "#faf9ff",
+                    "on-primary-fixed": "#001848",
+                    "surface-container-high": "#e1e8ff",
+                    "primary-fixed": "#dae2ff",
+                    "inverse-surface": "#1d3054",
+                    "inverse-on-surface": "#edf0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "xl": "32px",
+                    "gutter": "12px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "container-margin": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "title-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "display-lg": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "data-display": ["JetBrains Mono"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-lg">
+<!-- Top Navigation Bar (Suppressed shared nav but keeping brand anchor) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl h-16 flex items-center px-lg">
+<div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-sm cursor-pointer transition-colors hover:bg-surface-container-high px-md py-xs rounded-lg">
+<span class="material-symbols-outlined text-primary font-headline-lg text-headline-lg">shield_lock</span>
+<span class="font-headline-lg text-headline-lg text-primary tracking-tight">Smart Wallet Pro</span>
+</div>
+<div class="hidden md:flex gap-md items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">SECURE NODE: 44.12.01</span>
+</div>
+</div>
+</header>
+<main class="flex-grow flex items-stretch pt-16">
+<!-- Two Column Layout Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 w-full max-w-7xl mx-auto">
+<!-- Branding/Hero Section -->
+<section class="hidden md:flex flex-col justify-center px-xl relative overflow-hidden bg-surface-container-low">
+<!-- Abstract visual element using background-image -->
+<div class="absolute inset-0 z-0 opacity-40 mix-blend-multiply" data-alt="A sophisticated high-tech financial data visualization featuring glowing blue interconnected nodes and holographic price charts floating in a deep navy and white digital space. The lighting is crisp and clean, reflecting a professional light-mode aesthetic for a fintech brand. Smooth gradients and thin architectural lines suggest stability, security, and advanced asset management." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbKBQN6X2OSoSR29cmWb_2mkDE839vKqR90qnocAVi1wEASBAF2Lb9v-5hd7EagJx7o9f4kaSU1XMT42cWIS6pqyFx7oyp5kTlRws6iIUKOVcmMG_f-GiwKZ2q31yTA9ZQWEh70RTCAxAq4ADwZ34EmHC1P4-3O9ujWHSGSXt19e5vvNOixCqeC3T9H2W-NsaAJbJqbyOlndQSJai2SGKBtOvTIOrddHAyoB9X6iHxn4kwQG3zWYYmyYKgEKgjQkvYfRT_s3F_BAjr')">
+</div>
+<div class="relative z-10 space-y-lg max-w-md">
+<div class="bg-primary/10 p-md rounded-xl inline-block">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary leading-tight">Intelligence at the heart of your wealth.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Experience a frictionless financial ecosystem designed for the modern professional. Secure, fast, and remarkably intuitive.</p>
+<div class="flex flex-col gap-md pt-xl border-t border-outline-variant/30">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-caps text-label-caps">MILITARY-GRADE ENCRYPTION</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-caps text-label-caps">BIOMETRIC AUTHENTICATION</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-caps text-label-caps">REAL-TIME FRAUD DETECTION</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Login Form Section -->
+<section class="flex flex-col items-center justify-center p-md lg:p-xl bg-surface">
+<div class="w-full max-w-[400px] flex flex-col">
+<div class="mb-xl text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Welcome Back</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Please enter your credentials to access your secure wallet.</p>
+</div>
+<form class="space-y-lg" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="account-id">Email or Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">alternate_email</span>
+<input class="w-full h-14 pl-12 pr-md bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-lg text-on-surface" id="account-id" placeholder="name@example.com" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="account-password">Secure Password</label>
+<a class="font-label-caps text-label-caps text-primary hover:underline transition-all" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full h-14 pl-12 pr-12 bg-surface-container-lowest border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-display-lg text-data-display" id="account-password" placeholder="••••••••" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="pass-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-14 bg-primary text-on-primary font-title-md text-title-md rounded-lg flex items-center justify-center gap-sm shadow-sm active:scale-95 transition-all duration-200" type="submit">
+<span class="material-symbols-outlined">login</span>
+                            Secure Login
+                        </button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-md my-xl">
+<div class="h-[1px] flex-grow bg-outline-variant/50"></div>
+<span class="font-label-caps text-label-caps text-outline">OR CONTINUE WITH</span>
+<div class="h-[1px] flex-grow bg-outline-variant/50"></div>
+</div>
+<!-- Biometric Options -->
+<div class="grid grid-cols-2 gap-md mb-xl">
+<button class="flex flex-col items-center justify-center py-md bg-surface-container-low border border-outline-variant/30 rounded-lg hover:bg-surface-container-high transition-colors group">
+<span class="material-symbols-outlined text-primary mb-xs text-[32px] group-active:scale-90 duration-150">fingerprint</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Touch ID</span>
+</button>
+<button class="flex flex-col items-center justify-center py-md bg-surface-container-low border border-outline-variant/30 rounded-lg hover:bg-surface-container-high transition-colors group">
+<span class="material-symbols-outlined text-primary mb-xs text-[32px] group-active:scale-90 duration-150">face</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Face ID</span>
+</button>
+</div>
+<!-- Signup Link -->
+<p class="text-center font-body-lg text-body-lg text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline" href="#">Sign Up</a>
+</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface py-md border-t border-outline-variant/20">
+<div class="max-w-7xl mx-auto px-lg flex flex-col md:flex-row justify-between items-center gap-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant opacity-70">© 2024 Smart Wallet Pro. Secure Financial Systems.</span>
+<div class="flex gap-lg">
+<a class="font-label-caps text-label-caps text-on-surface-variant opacity-70 hover:text-primary transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant opacity-70 hover:text-primary transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant opacity-70 hover:text-primary transition-opacity" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+<script>
+        function togglePassword() {
+            const passInput = document.getElementById('account-password');
+            const icon = document.getElementById('pass-toggle-icon');
+            
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                icon.innerText = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                icon.innerText = 'visibility';
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,85 @@
+PHASE 3 — AUTHENTICATION & CLOUD HELPERS
+Status: COMPLETE
+========================================================================
+
+NEW JAVA — SECURITY
+  app/src/main/java/com/smartwallet/security/SecurePrefs.java        (salted SHA-256 PIN, biometric flag, auto-lock timeout; EncryptedSharedPreferences)
+  app/src/main/java/com/smartwallet/security/LockManager.java        (process-scoped auto-lock state)
+
+NEW JAVA — AUTH UI/LOGIC
+  app/src/main/java/com/smartwallet/ui/auth/AuthActivity.java        (replaced stub: session resume + fragment host)
+  app/src/main/java/com/smartwallet/ui/auth/SignInFragment.java      (email/password + Google Sign-In)
+  app/src/main/java/com/smartwallet/ui/auth/SignUpFragment.java
+  app/src/main/java/com/smartwallet/ui/auth/ForgotPasswordFragment.java
+  app/src/main/java/com/smartwallet/ui/auth/PinLockActivity.java     (replaced stub: BiometricPrompt + PIN pad; also set-PIN mode)
+  app/src/main/java/com/smartwallet/data/repository/AuthRepository.java
+
+NEW JAVA — NETWORKING
+  app/src/main/java/com/smartwallet/data/remote/Dtos.java
+  app/src/main/java/com/smartwallet/data/remote/SmartWalletApi.java          (Retrofit: rates, backup up/list/download, pdf)
+  app/src/main/java/com/smartwallet/data/remote/AuthInterceptor.java         (injects Firebase ID token)
+  app/src/main/java/com/smartwallet/data/remote/ExchangeRateConverter.java   (pure conversion math; unit-tested)
+  app/src/main/java/com/smartwallet/data/local/RatesStore.java               (cached rates + last-backup timestamp)
+  app/src/main/java/com/smartwallet/data/repository/ExchangeRateRepository.java
+  app/src/main/java/com/smartwallet/data/repository/BackupRepository.java    (uploads/restores SQLCipher ciphertext)
+
+NEW JAVA — DI
+  app/src/main/java/com/smartwallet/di/AuthModule.java       (FirebaseAuth)
+  app/src/main/java/com/smartwallet/di/NetworkModule.java    (OkHttp + Retrofit + API + AuthInterceptor)
+
+NEW JAVA — WORKERS
+  app/src/main/java/com/smartwallet/workers/ExchangeRateRefreshWorker.java   (@HiltWorker, daily)
+  app/src/main/java/com/smartwallet/workers/BackupWorker.java                (@HiltWorker, weekly, opt-in)
+
+NEW JAVA — SETTINGS
+  app/src/main/java/com/smartwallet/ui/settings/SettingsActivity.java        (replaced stub)
+  app/src/main/java/com/smartwallet/ui/settings/SettingsViewModel.java
+
+EDITED JAVA
+  app/src/main/java/com/smartwallet/SmartWalletApp.java          (+Configuration.Provider / HiltWorkerFactory)
+  app/src/main/java/com/smartwallet/ui/MainActivity.java         (+lock enforcement, FLAG_SECURE, rate-worker schedule)
+  app/src/main/java/com/smartwallet/ui/dashboard/DashboardFragment.java  (+settings entry point)
+
+RESOURCES
+  res/layout/activity_auth.xml, fragment_sign_in.xml, fragment_sign_up.xml, fragment_forgot_password.xml
+  res/layout/activity_pin_lock.xml (rewritten: dots + keypad)
+  res/layout/content_settings.xml, activity_settings.xml (rewritten)
+  res/layout/fragment_dashboard.xml (edited: settings button in header)
+  res/menu/main_menu.xml
+  res/drawable/ic_google.xml, ic_settings.xml
+  res/values/strings.xml (+auth/lock/settings/backup strings)
+  res/values/strings_firebase_placeholder.xml (default_web_client_id placeholder)
+
+EDITED CONFIG
+  app/build.gradle            (+API_BASE_URL buildConfigField for debug/release)
+  app/src/main/AndroidManifest.xml  (+WorkManager InitializationProvider tools:node=remove)
+
+BACKEND — Spring Boot 3 (backend/)
+  pom.xml, azure-webapp.yml, .gitignore
+  src/main/resources/application.yml
+  src/main/java/com/smartwallet/api/Application.java
+  src/main/java/com/smartwallet/api/security/FirebaseAuthFilter.java
+  src/main/java/com/smartwallet/api/security/FirebaseConfig.java
+  src/main/java/com/smartwallet/api/service/BlobStorageService.java
+  src/main/java/com/smartwallet/api/service/ExchangeRateService.java
+  src/main/java/com/smartwallet/api/controller/RatesController.java
+  src/main/java/com/smartwallet/api/controller/BackupController.java
+  src/main/java/com/smartwallet/api/controller/PdfReportController.java
+  src/main/java/com/smartwallet/api/model/PdfReportRequest.java
+
+TESTS ADDED
+  app/src/test/java/com/smartwallet/data/remote/ExchangeRateConverterTest.java  (9 JUnit cases)
+  app/src/test/java/com/smartwallet/data/remote/AuthInterceptorTest.java        (3 JUnit cases, Mockito)
+
+VERIFICATION
+  - 78/78 original ML/money unit tests still pass after Phase 3 edits.
+  - ExchangeRateConverter: 12/12 standalone JVM checks pass (mirrors the JUnit cases).
+  - All new layout IDs, R.string refs, and DAO/entity/repo signatures cross-checked.
+  - Full Android/Gradle build + backend mvn build NOT runnable in sandbox
+    (no Android SDK / Maven Central blocked). First Android Studio sync is the
+    real compile gate, especially Hilt+WorkManager wiring and the Firebase plugin
+    (needs your google-services.json).
+
+DOCS
+  phases/Phase3/AZURE_SETUP.md   (student-tier provisioning, end to end)
+  DEPLOY_AND_RUN.md              (new "Phase 3" section §9 + troubleshooting rows)

@@ -1,0 +1,83 @@
+PHASE 4 — ADVANCED FEATURES
+Status: COMPLETE
+========================================================================
+
+PURE-JAVA ALGORITHMS (all JVM-tested)
+  app/src/main/java/com/smartwallet/ml/SettleUpCalculator.java     (min-transaction debt settlement; 16 JVM checks)
+  app/src/main/java/com/smartwallet/ml/SubscriptionDetector.java   (recurring-pattern detection; 14 JVM checks)
+  app/src/main/java/com/smartwallet/util/CurrencyConverter.java    (home-currency conversion wrapper; 12 JVM checks)
+  app/src/main/java/com/smartwallet/util/CsvExporter.java          (RFC-4180 CSV; 7 JVM checks)
+
+EXPORTERS
+  app/src/main/java/com/smartwallet/util/ExcelExporter.java        (Apache POI XLSX + SUM formula)
+  app/src/main/java/com/smartwallet/util/PdfExporter.java          (iText 7 PDF report)
+
+REPOSITORIES
+  app/src/main/java/com/smartwallet/data/repository/SplitRepository.java     (settle-up + share summary; signed-share convention)
+  app/src/main/java/com/smartwallet/data/repository/SavingsRepository.java   (goals w/ progress, suggested contribution)
+  app/src/main/java/com/smartwallet/data/repository/RecurringRepository.java (materialize due rules, detect candidates)
+  app/src/main/java/com/smartwallet/data/repository/ShoppingRepository.java  (lists/items, convert-to-expense)
+
+UI — HUB
+  app/src/main/java/com/smartwallet/ui/more/MoreActivity.java
+  res/layout/activity_more.xml, item_more_row.xml
+
+UI — BILL SPLITTING
+  app/src/main/java/com/smartwallet/ui/groups/GroupsViewModel.java, GroupAdapter.java, GroupsActivity.java
+  app/src/main/java/com/smartwallet/ui/groups/GroupDetailViewModel.java, GroupDetailActivity.java
+  res/layout/activity_groups.xml, item_group.xml, activity_group_detail.xml
+
+UI — SAVINGS GOALS
+  app/src/main/java/com/smartwallet/ui/goals/GoalsViewModel.java, GoalAdapter.java, GoalsActivity.java
+  res/layout/activity_goals.xml, item_goal.xml
+
+UI — SUBSCRIPTIONS
+  app/src/main/java/com/smartwallet/ui/subscriptions/SubscriptionsViewModel.java, SubscriptionAdapter.java, SubscriptionsActivity.java
+  res/layout/activity_subscriptions.xml, item_subscription.xml, res/menu/subscriptions_menu.xml
+
+UI — SHOPPING LISTS
+  app/src/main/java/com/smartwallet/ui/shopping/ShoppingListsViewModel.java, ShoppingListAdapter.java, ShoppingListsActivity.java
+  app/src/main/java/com/smartwallet/ui/shopping/ShoppingListDetailViewModel.java, ShoppingItemAdapter.java, ShoppingListDetailActivity.java
+  res/layout/activity_shopping_lists.xml, item_shopping_list.xml, activity_shopping_list_detail.xml, item_shopping_item.xml
+
+UI — REPORTS & EXPORTS
+  app/src/main/java/com/smartwallet/ui/reports/ReportsViewModel.java, ReportsActivity.java
+  res/layout/activity_reports.xml  (CSV / Excel / PDF + tax-deductible toggle, shares via FileProvider)
+
+WORKERS
+  app/src/main/java/com/smartwallet/workers/RecurringMaterializerWorker.java   (@HiltWorker, daily)
+
+DATA-LAYER ADDITIONS
+  ExpenseEntity: + boolean taxDeductible
+  ExpenseDao:    + getTotalIncomeInRangeSync, getAllForAnalysisSync, getInRangeSync,
+                   getTaxDeductibleInRangeSync, setTaxDeductible
+  CategoryDao:   + getAllSync
+  SplitDao:      + getSharesForGroupSync, getSharesForExpenseSync
+  ShoppingDao:   + getItemsForListSync
+
+EDITED
+  res/layout/fragment_dashboard.xml      (+ "More" button in header)
+  ui/dashboard/DashboardFragment.java    (wire More button -> MoreActivity)
+  ui/MainActivity.java                   (schedule RecurringMaterializerWorker)
+  AndroidManifest.xml                    (register 8 Phase 4 activities)
+  res/values/strings.xml                 (+Phase 4 strings)
+  res/xml/file_paths.xml                 (+cache exports path)
+  Icons: ic_group, ic_goal_target, ic_subscription, ic_cart, ic_report, ic_chevron, ic_more
+
+TESTS ADDED (JUnit)
+  app/src/test/java/com/smartwallet/ml/SettleUpCalculatorTest.java     (9)
+  app/src/test/java/com/smartwallet/ml/SubscriptionDetectorTest.java   (10)
+  app/src/test/java/com/smartwallet/util/CurrencyConverterTest.java    (8)
+  app/src/test/java/com/smartwallet/util/CsvExporterTest.java          (6)
+
+VERIFICATION
+  - 127 JVM checks pass (78 prior + 16 settle + 14 subscription + 12 currency + 7 CSV).
+  - Brace/paren balance, layout-ID, R.string, and XML well-formedness verified on all new files.
+  - All new repos/ViewModels inject cleanly (every DAO is provided by AppModule).
+  - Full Android build NOT runnable in sandbox (no SDK); first Android Studio sync is the
+    compile gate — watch Hilt graph for the new @HiltViewModels and the POI/iText deps.
+
+NOTES
+  - Split shares use a SIGNED amountMinor convention (positive = owed, negative = owes),
+    so a member's net balance is the sum of their unsettled shares — no payer column needed.
+  - Reports export to cacheDir/exports and share via the existing FileProvider authority.

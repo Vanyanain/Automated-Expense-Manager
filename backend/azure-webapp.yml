@@ -1,0 +1,23 @@
+# Azure Web App deployment descriptor (reference for the azure-webapp-maven-plugin).
+# Deploy with:  mvn clean package azure-webapp:deploy
+#
+# Prerequisites (one-time, see phases/Phase3/AZURE_SETUP.md):
+#   az login
+#   az group create --name smartwallet-rg --location centralindia
+#   az appservice plan create --name swp-plan -g smartwallet-rg --sku F1 --is-linux
+#
+# App settings to configure on the Web App (NOT committed here):
+#   AZURE_STORAGE_CONNECTION_STRING   -> from Key Vault
+#   GOOGLE_APPLICATION_CREDENTIALS    -> path to mounted Firebase service-account json
+#   RATES_UPSTREAM_URL                -> optional override
+#
+resourceGroup: smartwallet-rg
+appName: smartwallet-api
+region: centralindia
+pricingTier: F1
+runtime:
+  os: Linux
+  javaVersion: "Java 17"
+  webContainer: "Java SE"
+deployment:
+  jar: target/smartwallet-0.0.1.jar

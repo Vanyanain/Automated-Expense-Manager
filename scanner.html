@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Smart Wallet Pro - Receipt Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .scan-guide-edge {
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+        }
+
+        .ocr-pulse {
+            animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { opacity: 1; border-color: rgba(178, 197, 255, 1); }
+            50% { opacity: 0.4; border-color: rgba(178, 197, 255, 0.2); }
+        }
+
+        .processing-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .receipt-tear {
+            mask-image: radial-gradient(circle at 10px 100%, transparent 10px, white 10px);
+            mask-size: 20px 100%;
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#8af5be",
+                        "on-secondary-container": "#00714b",
+                        "surface-bright": "#faf9ff",
+                        "inverse-surface": "#1d3054",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffc6b9",
+                        "surface-dim": "#ccdaff",
+                        "on-tertiary-fixed-variant": "#8b1a00",
+                        "on-surface": "#051a3e",
+                        "tertiary-fixed": "#ffdad2",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-variant": "#d8e2ff",
+                        "on-tertiary-fixed": "#3d0600",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container": "#e9edff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e1e8ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-background": "#051a3e",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#851800",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#faf9ff",
+                        "primary": "#003d9b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005235",
+                        "tertiary-fixed-dim": "#ffb4a3",
+                        "on-primary-container": "#c4d2ff",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-highest": "#d8e2ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-container-low": "#f1f3ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737685",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf9ff",
+                        "secondary-fixed": "#8df7c1",
+                        "primary-container": "#0052cc",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-container": "#b02300",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#71dba6",
+                        "secondary": "#006c47",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container-margin": "16px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-lg overflow-hidden">
+<!-- Top App Bar (Shared Component Reference) -->
+<header class="flex items-center justify-between px-md py-sm sticky top-0 z-50 w-full backdrop-blur-xl bg-surface/80">
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200 active:opacity-70">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-title-md text-title-md font-bold text-primary">Receipt Scan</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">flashlight_on</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+</div>
+</header>
+<main class="relative h-[calc(100vh-64px)] w-full flex flex-col overflow-hidden bg-black">
+<!-- Camera Viewfinder -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-70" data-alt="A detailed view of a paper receipt placed on a dark wooden table surface, captured through a high-end smartphone camera interface. The lighting is bright and natural, showing clear printed text on the thermal paper. The aesthetic is clean and corporate, consistent with a high-fidelity fintech application in light mode. Subtle depth of field blurs the wooden background while keeping the receipt in sharp focus." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSzZir2vTg2jI5FOAk4HoAEbFEGNmkVPv62cRoyXSpmqURNZvZwH_BWivrPrnjAar-B9qN5agE8p2oPRiVePjLExFqSTyuhuGG00y-IRjQiWv86VkuUmsdl3Cm7_C9ZxTJohW1UrEm0lZC1CqciuiyUuOg0BFr0hclLt1YS-yRWTS7TPCmHrT89F821YwVGK2626_E67Rg8I0MLa4eeUlWRn7maAN8BQVcox1pgyH9XVwFsjMc0JwdoDIkeSQ0jNw_8YjLccHNHUJg')"></div>
+</div>
+<!-- Scanning Overlay & Guides -->
+<div class="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+<div class="w-[85%] h-[60%] border-2 border-white/30 rounded-xl scan-guide-edge relative overflow-hidden">
+<!-- Corner Guides -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary-fixed rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary-fixed rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-fixed rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-fixed rounded-br-lg"></div>
+<!-- ML OCR Highlights (Simulated) -->
+<!-- Merchant -->
+<div class="absolute top-[10%] left-[20%] px-2 py-1 bg-primary/20 border border-primary-fixed rounded text-[10px] text-white font-bold ocr-pulse flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">store</span> MERCHANT
+                </div>
+<!-- Date -->
+<div class="absolute top-[30%] left-[15%] px-2 py-1 bg-secondary/20 border border-secondary-fixed rounded text-[10px] text-white font-bold ocr-pulse flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span> DATE
+                </div>
+<!-- Total -->
+<div class="absolute bottom-[20%] right-[10%] px-2 py-1 bg-on-secondary-container/40 border border-secondary-container rounded text-[10px] text-white font-bold ocr-pulse flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">payments</span> TOTAL
+                </div>
+<!-- Processing Scan Line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-fixed shadow-[0_0_15px_rgba(178,197,255,0.8)] opacity-70 animate-[bounce_3s_infinite]" style="animation: scanline 3s linear infinite;"></div>
+<style>
+                    @keyframes scanline {
+                        0% { top: 0%; }
+                        100% { top: 100%; }
+                    }
+                </style>
+</div>
+<p class="mt-8 text-white font-label-caps text-label-caps tracking-widest bg-black/40 px-4 py-2 rounded-full backdrop-blur-md">Align receipt within frame</p>
+</div>
+<!-- Secure ML Processing Indicator -->
+<div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-on-surface/90 text-surface-container px-4 py-2 rounded-full shadow-lg border border-outline-variant/20 glass-panel">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">security</span>
+<span class="text-xs font-label-caps">Secure On-Device ML Analysis</span>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></div>
+</div>
+<!-- Capture Controls (Hidden when drawer is up, normally) -->
+<div class="absolute bottom-10 left-0 w-full z-20 flex justify-center items-center gap-12 px-10" id="capture-controls">
+<button class="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white backdrop-blur-md hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">image</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-white p-1 shadow-2xl active:scale-95 transition-transform" id="shutter-btn">
+<div class="w-full h-full rounded-full border-2 border-primary ring-4 ring-white/50"></div>
+</button>
+<button class="w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white backdrop-blur-md hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+<!-- Parsed Results Drawer (Simulated "Already Captured" state) -->
+<div class="fixed bottom-0 left-0 w-full z-50 transform translate-y-0 transition-transform duration-500 ease-out" id="results-drawer">
+<div class="bg-surface rounded-t-[32px] shadow-[0_-12px_40px_rgba(0,0,0,0.15)] pt-xs pb-10 px-md">
+<!-- Handle -->
+<div class="w-12 h-1 bg-outline-variant/40 rounded-full mx-auto my-sm"></div>
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Review Receipt</h2>
+<div class="flex items-center gap-1 text-secondary font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 
+                            Confidence: 98.4%
+                        </div>
+</div>
+<button class="px-sm py-xs bg-surface-container-high text-on-surface-variant rounded-lg font-label-caps flex items-center gap-1 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit Details
+                    </button>
+</div>
+<!-- Parsed Info Bento -->
+<div class="grid grid-cols-2 gap-sm mb-lg">
+<!-- Merchant Card -->
+<div class="col-span-2 bg-surface-container-low p-md rounded-xl border border-outline-variant/30 flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface-variant font-label-caps text-[10px]">MERCHANT</p>
+<h3 class="font-title-md text-title-md text-on-surface">Whole Foods Market</h3>
+</div>
+<span class="material-symbols-outlined text-outline">verified</span>
+</div>
+<!-- Amount Card -->
+<div class="bg-secondary-container/20 p-md rounded-xl border border-secondary-fixed/30">
+<p class="text-on-secondary-fixed-variant font-label-caps text-[10px]">TOTAL AMOUNT</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-data-display text-data-display text-secondary font-bold">$</span>
+<span class="font-display-lg text-[32px] text-secondary tracking-tight font-bold">142.50</span>
+</div>
+</div>
+<!-- Category Suggestion -->
+<div class="bg-tertiary-fixed/20 p-md rounded-xl border border-tertiary-fixed-dim/30">
+<p class="text-on-tertiary-fixed-variant font-label-caps text-[10px]">SUGGESTED CATEGORY</p>
+<div class="flex items-center gap-2 mt-2 px-3 py-1 bg-white rounded-full w-fit shadow-sm">
+<span class="material-symbols-outlined text-tertiary text-sm">restaurant</span>
+<span class="text-on-surface font-label-caps">Groceries</span>
+</div>
+</div>
+<!-- Date & Meta -->
+<div class="col-span-2 flex items-center justify-between px-sm py-xs bg-surface-container-highest/30 rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">calendar_today</span>
+<span class="text-on-surface-variant font-body-sm">Oct 24, 2023 • 14:32</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">payments</span>
+<span class="text-on-surface-variant font-body-sm">USD (Auto-detected)</span>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex gap-md">
+<button class="flex-1 h-14 border border-outline text-primary rounded-xl font-title-md flex items-center justify-center gap-2 hover:bg-surface-variant/30 active:scale-95 transition-all">
+<span class="material-symbols-outlined">refresh</span>
+                        Retake
+                    </button>
+<button class="flex-[2] h-14 bg-primary text-on-primary rounded-xl font-title-md shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined">save</span>
+                        Save Transaction
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Shared Component Reference - Hidden for focused task) -->
+<!-- Suppressed due to task-focused flow (Scanning interface) -->
+<script>
+        // Micro-interactions for the scanning interface
+        const shutterBtn = document.getElementById('shutter-btn');
+        const resultsDrawer = document.getElementById('results-drawer');
+        const captureControls = document.getElementById('capture-controls');
+
+        // Initially hide the drawer for demo start
+        resultsDrawer.style.transform = 'translateY(100%)';
+
+        shutterBtn.addEventListener('click', () => {
+            // Simulate shutter sound/flash
+            const flash = document.createElement('div');
+            flash.className = 'fixed inset-0 bg-white z-[100] animate-pulse';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 200);
+
+            // Transition states
+            setTimeout(() => {
+                captureControls.style.opacity = '0';
+                resultsDrawer.style.transform = 'translateY(0)';
+            }, 500);
+        });
+
+        // Add a "retake" function to reset the UI for demonstration
+        const retakeBtn = resultsDrawer.querySelector('button:first-of-type');
+        retakeBtn.addEventListener('click', () => {
+            resultsDrawer.style.transform = 'translateY(100%)';
+            setTimeout(() => {
+                captureControls.style.opacity = '1';
+            }, 300);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      PLACEHOLDER. The com.google.gms.google-services plugin generates the real
+      value from your app/google-services.json at build time. Keeping a default
+      here lets the project compile before you add your Firebase config.
+      Do NOT rely on this value at runtime for Google Sign-In — add the real
+      google-services.json (see DEPLOY_AND_RUN.md §6).
+    -->
+    <string name="default_web_client_id" tools:ignore="UnusedResources">REPLACE_WITH_GOOGLE_SERVICES_JSON</string>
+</resources>

@@ -1,0 +1,40 @@
+# === Android / Gradle ===
+*.iml
+.gradle/
+/local.properties
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Keystores / signing
+*.jks
+*.keystore
+
+# === IDE ===
+.idea/
+*.iws
+*.ipr
+misc/
+!/.idea/icon.png
+
+# === Secrets (never commit) ===
+app/google-services.json
+**/google-services.json
+*serviceAccount*.json
+application-local.yml
+gradle.properties.local
+
+# === Backend (Maven / Spring Boot) ===
+backend/target/
+target/
+
+# === Logs / OS junk ===
+*.log
+Thumbs.db

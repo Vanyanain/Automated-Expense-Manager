@@ -1,0 +1,54 @@
+PHASE 6 — TESTING & DEPLOYMENT
+Status: COMPLETE (release-readiness artifacts)
+========================================================================
+
+RELEASE BUILD FIXES (were blocking R8 release build)
+  app/proguard-rules.pro                                   (keep rules: Room, Hilt, Retrofit/Gson, Firebase, ML Kit, POI/iText, charts)
+  app/build.gradle                                         (testInstrumentationRunner -> HiltTestRunner; +Hilt test, espresso-contrib/-intents, core-testing)
+
+INSTRUMENTED TEST INFRASTRUCTURE
+  app/src/androidTest/java/com/smartwallet/HiltTestRunner.java
+  app/src/androidTest/java/com/smartwallet/e2e/AddExpenseFlowTest.java     (manual add expense, income toggle)
+  app/src/androidTest/java/com/smartwallet/e2e/NavigationFlowTest.java     (bottom-nav tabs, FAB->Scan via Espresso-Intents)
+  app/src/androidTest/java/com/smartwallet/e2e/DatabaseRoundTripTest.java  (in-memory Room insert/range/pending-draft)
+
+CRASH REPORTING & ANALYTICS (privacy-safe, no PII)
+  app/src/main/java/com/smartwallet/util/CrashReporter.java     (screen / last-DAO / auth-state custom keys)
+  app/src/main/java/com/smartwallet/util/AnalyticsTracker.java  (funnel events + OCR latency)
+  SmartWalletApp: Crashlytics enabled in release only; initial auth state set
+
+ACCOUNT DELETION (full wipe)
+  app/src/main/java/com/smartwallet/data/repository/AccountDeletionManager.java
+  AuthRepository: + deleteAccount(); BackupRepository: + deleteAllBackups()
+  SmartWalletApi: + deleteAllBackups() (DELETE api/backup)
+  SecurePrefs/FeaturePrefs: + clearAll(); RatesStore: + clear()
+  ui/settings: + Delete-account button, confirm dialog, re-auth path
+  res/layout/content_settings.xml: + danger-zone button ; res/values/colors.xml: + error
+
+BACKEND
+  controller/BackupController.java: + DELETE /api/backup
+  service/BlobStorageService.java:  + deleteAll(uid)
+
+CI/CD
+  .github/workflows/ci.yml  (unit tests -> Espresso matrix [API 29,33] -> signed release to Play internal/beta -> Azure backend deploy)
+
+DOCS
+  docs/ARCHITECTURE.md, docs/CONTRIBUTING.md, docs/RUNBOOK.md, docs/THREAT_MODEL.md
+
+LEGAL & STORE
+  legal/privacy-policy.html, legal/terms-of-service.html  (for Azure Static Web App)
+  store/DATA_SAFETY.md   (Play data-safety form answers)
+  store/LISTING.md       (short/long/what's-new + localization + asset checklist)
+
+VERIFICATION
+  - 185 JVM checks still pass after shared-code edits (prefs clearAll, repos).
+  - Brace/paren balance, R.string, layout-ID, color, XML/HTML/YAML well-formedness verified.
+  - All new DI types inject cleanly (AccountDeletionManager + deps).
+  - Espresso/Room instrumented tests NOT runnable in sandbox (no emulator); they
+    are source artifacts compiled against real IDs. First CI emulator run is the gate.
+
+OUT OF SANDBOX SCOPE (documented, not executed)
+  - Cold-start profiling, query/index profiling, battery audit (need device + profiler).
+  - Store graphics (icon densities, feature graphic, screenshots) — design task; checklist in store/LISTING.md.
+  - Azure prod tier bump / custom domain / WAF — infra ops; steps in docs/RUNBOOK.md + Phase3/AZURE_SETUP.md.
+  - 48-hour synthetic-load soak and Play review — external processes.

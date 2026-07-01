@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: smartwallet-api
+  servlet:
+    multipart:
+      # Encrypted DB snapshots are small, but allow headroom.
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# Azure Blob Storage — connection string injected from Key Vault / app settings.
+# Left blank for local dev so the app still boots (backup endpoints 500 until set).
+azure:
+  storage:
+    connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
+    container: ${AZURE_STORAGE_CONTAINER:backups}
+
+# Exchange-rate proxy
+rates:
+  upstream-url: ${RATES_UPSTREAM_URL:https://open.er-api.com/v6/latest/}
+  cache-ttl-ms: ${RATES_CACHE_TTL_MS:43200000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

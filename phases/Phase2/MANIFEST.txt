@@ -1,0 +1,62 @@
+PHASE 2 — CORE FEATURES (Dashboard, Scan, Expenses, Budgets, Analytics)
+Status: COMPLETE
+========================================================================
+
+NEW JAVA — UI
+  app/src/main/java/com/smartwallet/ui/MainActivity.java                 (replaced stub: bottom-nav + NavController + FAB)
+  app/src/main/java/com/smartwallet/ui/scan/ScanActivity.java            (replaced stub: CameraX capture/gallery -> parser -> detail)
+  app/src/main/java/com/smartwallet/ui/dashboard/DashboardFragment.java
+  app/src/main/java/com/smartwallet/ui/dashboard/DashboardViewModel.java
+  app/src/main/java/com/smartwallet/ui/dashboard/MerchantAdapter.java
+  app/src/main/java/com/smartwallet/ui/expenses/ExpensesFragment.java
+  app/src/main/java/com/smartwallet/ui/expenses/ExpensesViewModel.java
+  app/src/main/java/com/smartwallet/ui/expenses/ExpensesAdapter.java
+  app/src/main/java/com/smartwallet/ui/expenses/ExpenseDetailActivity.java   (replaced stub: full add/edit form)
+  app/src/main/java/com/smartwallet/ui/expenses/ExpenseDetailViewModel.java
+  app/src/main/java/com/smartwallet/ui/budget/BudgetsFragment.java
+  app/src/main/java/com/smartwallet/ui/budget/BudgetsViewModel.java
+  app/src/main/java/com/smartwallet/ui/budget/BudgetAdapter.java
+  app/src/main/java/com/smartwallet/ui/analytics/AnalyticsFragment.java
+  app/src/main/java/com/smartwallet/ui/analytics/AnalyticsViewModel.java
+  app/src/main/java/com/smartwallet/ui/common/CategoryColors.java
+
+NEW JAVA — DATA / UTIL
+  app/src/main/java/com/smartwallet/data/repository/CategoryRepository.java
+  app/src/main/java/com/smartwallet/data/repository/AccountRepository.java
+  app/src/main/java/com/smartwallet/data/repository/BudgetRepository.java
+  app/src/main/java/com/smartwallet/util/AppExecutors.java
+  app/src/main/java/com/smartwallet/util/ImageUtil.java
+  app/src/main/java/com/smartwallet/widgets/QuickAddWidgetProvider.java   (stub for manifest; full impl Phase 5)
+  app/src/main/java/com/smartwallet/services/SmartWalletMessagingService.java (stub; full impl Phase 5)
+
+EDITED
+  app/src/main/java/com/smartwallet/data/local/dao/ExpenseDao.java       (+getTotalSpendingInRangeSync, +getByIdIncludingDeletedSync)
+  app/src/main/java/com/smartwallet/data/repository/ExpenseRepository.java (+restore, +getTotalSpendingInRangeSync)
+
+RESOURCES — values
+  app/src/main/res/values/colors.xml          (warm-editorial-finance palette)
+  app/src/main/res/values/strings.xml
+  app/src/main/res/values/themes.xml
+  app/src/main/res/values-night/themes.xml
+
+RESOURCES — layouts
+  activity_main.xml, fragment_dashboard.xml, fragment_expenses.xml, item_expense.xml,
+  item_merchant.xml, fragment_budgets.xml, item_budget.xml, fragment_analytics.xml,
+  activity_expense_detail.xml, activity_scan.xml, activity_settings.xml,
+  activity_pin_lock.xml, widget_quick_add.xml
+
+RESOURCES — other
+  res/menu/bottom_nav.xml
+  res/navigation/main_nav_graph.xml
+  res/xml/{file_paths,data_extraction_rules,quick_add_widget_info}.xml
+  res/drawable/*  (25 vector icons: ic_cat_*, ic_account_cash, ic_add, ic_camera,
+                   ic_search, ic_dashboard, ic_list, ic_wallet, ic_chart; bg_color_dot, bg_pill)
+
+VERIFICATION
+  - 78/78 pure-Java unit tests pass (ReceiptParser 44, CategoryClassifier 18, MoneyUtil 16)
+    after Phase 2 edits (re-run via standalone JVM harness; Maven Central blocked in sandbox).
+  - Full Android/Gradle build not runnable in sandbox (no Android SDK). Code verified for
+    internal consistency: entity/DAO/repo signatures, layout IDs, and resource refs cross-checked.
+
+DELIVERABLE
+  DEPLOY_AND_RUN.md at project root — open/run/test/build/sign + Firebase/Azure/Play steps.

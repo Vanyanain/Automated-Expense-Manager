@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <title>Analytics & Insights - Smart Wallet Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .chart-container { position: relative; }
+        .trend-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s ease-out forwards;
+        }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+    <!-- TopAppBar -->
+    <header class="flex items-center justify-between px-md py-sm sticky top-0 z-40 w-full backdrop-blur-xl bg-surface/80 border-b border-outline-variant/30">
+        <div class="flex items-center gap-sm">
+            <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200" onclick="window.location.href='./dashboard.html'">
+                <span class="material-symbols-outlined text-primary">arrow_back</span>
+            </button>
+            <span class="font-title-md text-title-md font-bold text-primary">Analytics & Insights</span>
+        </div>
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-primary" onclick="window.location.href='./settings.html'">
+            <span class="material-symbols-outlined">settings</span>
+        </button>
+    </header>
+
+    <main class="px-container-margin py-lg space-y-lg max-w-lg mx-auto">
+        <!-- Section Header -->
+        <section>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Financial Intelligence</h1>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Real-time spending breakdowns and alerts</p>
+        </section>
+
+        <!-- Bento Grid Charts -->
+        <div class="space-y-gutter">
+            <!-- Main Spend Donut Chart -->
+            <div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex flex-col items-center justify-center space-y-md shadow-sm">
+                <h3 class="font-title-md text-title-md text-on-surface self-start">Expense Distribution</h3>
+                <div class="relative w-44 h-44 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#e9edff" stroke-width="3.8"></circle>
+                        <!-- Food 45% (blue) -->
+                        <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#003d9b" stroke-dasharray="45, 100" stroke-dashoffset="0" stroke-width="4"></circle>
+                        <!-- Transport 25% (green) -->
+                        <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#006c47" stroke-dasharray="25, 100" stroke-dashoffset="-45" stroke-width="4"></circle>
+                        <!-- Shopping 15% (pink) -->
+                        <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#d8e2ff" stroke-dasharray="15, 100" stroke-dashoffset="-70" stroke-width="4"></circle>
+                        <!-- Utilities 15% (orange) -->
+                        <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#851800" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-width="4"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Total Spent</span>
+                        <span class="font-data-display text-data-display text-on-surface" id="totalExpenseInsight">₹ 0.00</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm w-full pt-md border-t border-surface-container text-body-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+                        <span>Food</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+                        <span>Transport</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-surface-variant rounded-full inline-block"></span>
+                        <span>Shopping</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-tertiary rounded-full inline-block"></span>
+                        <span>Utilities</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anomaly Outlier Detection Panel (Phase 5) -->
+            <section class="space-y-sm">
+                <div class="flex items-center gap-2 px-1 text-primary">
+                    <span class="material-symbols-outlined text-[20px]">warning</span>
+                    <h3 class="font-title-md text-title-md">Anomaly Alerts</h3>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-md rounded-xl space-y-sm" id="anomalyAlertsContainer">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Active Subscriptions Manager (Phase 4) -->
+            <section class="space-y-sm">
+                <div class="flex justify-between items-center px-1">
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                        <h3 class="font-title-md text-title-md">Recurring Subscriptions</h3>
+                    </div>
+                    <button onclick="toggleAddSubForm()" class="text-xs font-label-caps text-primary">ADD NEW</button>
+                </div>
+                <!-- Add subscription form -->
+                <div id="addSubForm" class="hidden bg-surface-container-lowest border border-outline-variant p-md rounded-xl space-y-sm">
+                    <input id="subName" type="text" placeholder="Netflix, Spotify..." class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                    <div class="grid grid-cols-2 gap-sm">
+                        <input id="subAmount" type="number" placeholder="Monthly Fee" class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                        <input id="subRenewal" type="date" class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                    </div>
+                    <button onclick="submitNewSubscription()" class="w-full py-2 bg-primary text-white font-label-caps text-label-caps rounded-lg">Save Subscription</button>
+                </div>
+                <div class="space-y-xs" id="subscriptionsList">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Savings Goals Tracker (Phase 4) -->
+            <section class="space-y-sm">
+                <div class="flex justify-between items-center px-1">
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-[20px]">savings</span>
+                        <h3 class="font-title-md text-title-md">Savings Goals</h3>
+                    </div>
+                    <button onclick="toggleAddGoalForm()" class="text-xs font-label-caps text-primary">CREATE GOAL</button>
+                </div>
+                <!-- Create Goal Form -->
+                <div id="addGoalForm" class="hidden bg-surface-container-lowest border border-outline-variant p-md rounded-xl space-y-sm">
+                    <input id="goalName" type="text" placeholder="Emergency Fund, Vacation..." class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                    <div class="grid grid-cols-2 gap-sm">
+                        <input id="goalTarget" type="number" placeholder="Target amount" class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                        <input id="goalDeadline" type="date" class="w-full bg-surface border border-outline-variant rounded-lg p-sm text-body-sm"/>
+                    </div>
+                    <button onclick="submitNewGoal()" class="w-full py-2 bg-primary text-white font-label-caps text-label-caps rounded-lg">Create Goal</button>
+                </div>
+                <div class="space-y-sm" id="goalsListContainer">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 w-full z-40 flex justify-around items-center px-sm py-xs pb-safe bg-surface-container shadow-lg rounded-t-xl border-t border-outline-variant/30 max-w-lg left-1/2 -translate-x-1/2">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./dashboard.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./history.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-caps text-[10px] mt-0.5">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./scanner.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Scan</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-95 transition-transform duration-150" href="./insights.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Analytics</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant transition-colors" href="./settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-caps text-[10px] mt-0.5">Settings</span>
+        </a>
+    </nav>
+
+    <!-- Core App Engine -->
+    <script src="./js/app.js"></script>
+    <script>
+        // Check session gate
+        const dbState = getDb();
+        if (!dbState || !dbState.activeUser) {
+            window.location.href = "./login.html";
+        }
+
+        function loadInsights() {
+            const db = getDb();
+            const txs = getTransactions().filter(t => t.type !== "income");
+
+            // Calculate total expenses
+            const totalExpense = txs.reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById("totalExpenseInsight").innerText = `₹ ${totalExpense.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+            // Load Anomaly list
+            const anomalyContainer = document.getElementById("anomalyAlertsContainer");
+            anomalyContainer.innerHTML = "";
+            const anomalies = db.expenses.filter(t => t.anomaly === true);
+            if (anomalies.length === 0) {
+                anomalyContainer.innerHTML = `<p class="text-body-sm text-outline italic py-sm text-center">No anomalous expenses detected in current cycle.</p>`;
+            } else {
+                anomalies.forEach(a => {
+                    anomalyContainer.innerHTML += `
+                        <div class="flex items-start gap-md p-md bg-white border border-red-200 rounded-lg shadow-sm">
+                            <span class="material-symbols-outlined text-red-600 mt-1">warning</span>
+                            <div class="flex-1 space-y-1">
+                                <p class="font-title-md text-sm text-red-700 font-bold">Unusual Transaction Logged</p>
+                                <p class="text-body-sm text-on-surface-variant">Spent <strong>₹ ${a.amount.toFixed(2)}</strong> at <strong>${a.merchant}</strong> on ${new Date(a.date).toLocaleDateString()}</p>
+                                <p class="text-[10px] text-outline italic">Z-score metric indicates spend is twice the historical category average.</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Load Subscriptions List
+            const subListDiv = document.getElementById("subscriptionsList");
+            subListDiv.innerHTML = "";
+            
+            // List active subs
+            const activeSubs = getSubscriptions();
+            activeSubs.forEach(sub => {
+                subListDiv.innerHTML += `
+                    <div class="flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+                        <div class="flex items-center gap-md">
+                            <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">sync</span>
+                            </div>
+                            <div>
+                                <h4 class="font-title-md text-body-lg text-on-surface font-semibold">${sub.name}</h4>
+                                <p class="text-body-sm text-outline">Next renewal: ${sub.nextRenewal}</p>
+                            </div>
+                        </div>
+                        <p class="font-data-display text-body-lg font-bold">₹ ${sub.amount.toFixed(2)}</p>
+                    </div>
+                `;
+            });
+
+            // Detect subscription candidates from history
+            const candidates = detectSubscriptions();
+            candidates.forEach(cand => {
+                subListDiv.innerHTML += `
+                    <div class="flex items-center justify-between p-md bg-orange-50/50 border border-dashed border-orange-200 rounded-xl">
+                        <div class="flex items-center gap-md">
+                            <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+                                <span class="material-symbols-outlined">auto_awesome</span>
+                            </div>
+                            <div>
+                                <h4 class="font-title-md text-body-lg text-orange-800 font-bold">Autodetected Sub: ${cand.merchant}</h4>
+                                <p class="text-body-sm text-orange-600">Recurring candidate (Confidence: ${cand.confidence})</p>
+                            </div>
+                        </div>
+                        <button onclick="approveSubscription('${cand.merchant}', ${cand.amount})" class="px-sm py-1 bg-orange-500 text-white font-label-caps text-[10px] rounded hover:bg-orange-600 active:scale-95 transition-transform">
+                            APPROVE
+                        </button>
+                    </div>
+                `;
+            });
+
+            // Load Savings Goals List
+            const goalsContainer = document.getElementById("goalsListContainer");
+            goalsContainer.innerHTML = "";
+            const activeGoals = getGoals();
+            activeGoals.forEach(goal => {
+                const percent = Math.min(100, Math.round((goal.current / goal.target) * 100)) || 0;
+                goalsContainer.innerHTML += `
+                    <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl shadow-sm space-y-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-title-md text-body-lg text-on-surface font-bold">${goal.name}</h4>
+                                <p class="text-[10px] text-outline font-label-caps">DEADLINE: ${goal.deadline}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-data-display text-body-sm font-bold text-primary">₹ ${goal.current.toLocaleString()} / ₹ ${goal.target.toLocaleString()}</p>
+                                <span class="text-xs text-secondary font-semibold">${percent}% achieved</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                            <div class="bg-secondary h-full rounded-full" style="width: ${percent}%"></div>
+                        </div>
+                        <div class="flex gap-sm">
+                            <button onclick="triggerContribute('${goal.id}')" class="flex-1 py-1.5 bg-primary text-white font-label-caps text-[10px] rounded-lg active:scale-95 transition-transform">
+                                Contribute Funds
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // approve auto-detected subscription
+        function approveSubscription(name, amount) {
+            const nextRenewal = new Date();
+            nextRenewal.setMonth(nextRenewal.getMonth() + 1);
+            addSubscription({
+                name,
+                amount,
+                interval: "monthly",
+                nextRenewal: nextRenewal.toISOString().split('T')[0]
+            });
+            loadInsights();
+            alert("Subscription registered successfully!");
+        }
+
+        // Sub form toggles
+        function toggleAddSubForm() {
+            document.getElementById("addSubForm").classList.toggle("hidden");
+        }
+        function submitNewSubscription() {
+            const name = document.getElementById("subName").value;
+            const amount = parseFloat(document.getElementById("subAmount").value);
+            const renewal = document.getElementById("subRenewal").value;
+            if (name && amount && renewal) {
+                addSubscription({
+                    name,
+                    amount,
+                    interval: "monthly",
+                    nextRenewal: renewal
+                });
+                document.getElementById("subName").value = "";
+                document.getElementById("subAmount").value = "";
+                document.getElementById("subRenewal").value = "";
+                toggleAddSubForm();
+                loadInsights();
+                alert("Subscription created manually!");
+            }
+        }
+
+        // Goal form toggles
+        function toggleAddGoalForm() {
+            document.getElementById("addGoalForm").classList.toggle("hidden");
+        }
+        function submitNewGoal() {
+            const name = document.getElementById("goalName").value;
+            const target = parseFloat(document.getElementById("goalTarget").value);
+            const deadline = document.getElementById("goalDeadline").value;
+            if (name && target && deadline) {
+                createGoal(name, target, deadline);
+                document.getElementById("goalName").value = "";
+                document.getElementById("goalTarget").value = "";
+                document.getElementById("goalDeadline").value = "";
+                toggleAddGoalForm();
+                loadInsights();
+                alert("Goal created!");
+            }
+        }
+
+        // Contribute funds to goal
+        function triggerContribute(goalId) {
+            const amtStr = prompt("Enter amount to contribute from active account (₹):", "1000");
+            if (amtStr && !isNaN(amtStr)) {
+                const amt = parseFloat(amtStr);
+                const db = getDb();
+                const currentAccount = db.accounts.find(a => a.id === db.activeAccountId);
+                if (currentAccount && currentAccount.balance < amt) {
+                    alert("Insufficient balance in active account!");
+                    return;
+                }
+                contributeToGoal(goalId, amt);
+                loadInsights();
+                alert(`Contributed ₹ ${amt} successfully!`);
+            }
+        }
+
+        // Init
+        loadInsights();
+    </script>
+</body>
+</html>

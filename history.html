@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction History - Smart Wallet Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Custom scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737685;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#8af5be",
+                        "on-secondary-container": "#00714b",
+                        "surface-bright": "#faf9ff",
+                        "inverse-surface": "#1d3054",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffc6b9",
+                        "surface-dim": "#ccdaff",
+                        "on-tertiary-fixed-variant": "#8b1a00",
+                        "on-surface": "#051a3e",
+                        "tertiary-fixed": "#ffdad2",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "surface-variant": "#d8e2ff",
+                        "on-tertiary-fixed": "#3d0600",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container": "#e9edff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e1e8ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b2c5ff",
+                        "on-background": "#051a3e",
+                        "outline-variant": "#c3c6d6",
+                        "tertiary": "#851800",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#faf9ff",
+                        "primary": "#003d9b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#005235",
+                        "tertiary-fixed-dim": "#ffb4a3",
+                        "on-primary-container": "#c4d2ff",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface-container-highest": "#d8e2ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-container-low": "#f1f3ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#737685",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf9ff",
+                        "secondary-fixed": "#8df7c1",
+                        "primary-container": "#0052cc",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "tertiary-container": "#b02300",
+                        "on-primary-fixed": "#001848",
+                        "secondary-fixed-dim": "#71dba6",
+                        "secondary": "#006c47",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "container-margin": "16px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-display": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-display": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-lg text-on-surface min-h-screen pb-24">
+<!-- Top Navigation (Shell Implementation) -->
+<header class="flex items-center justify-between px-md py-sm sticky top-0 z-50 w-full backdrop-blur-xl bg-surface/80 dark:bg-on-surface/80">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young business executive with a friendly expression, set against a clean, softly lit office background. The lighting is bright and modern, conveying a sense of corporate intelligence and trust, perfectly matching a premium fintech app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfp7Q-fKkiv1uL0iLDzGNk2O3JG8OtMRTXObixztsEZlESyT65JdU-1gX0qW-zjWOK65gvFo7BvGL976aoFv2MqUJS19wNglijYdEBYZ0vVkki-U3VeY_SCcAk11POoKtgl5qSLx5LdU-bB7Ov3FilqgQucGvC0uhzbYDVeKWiShKn3QmmUenMJbFhpRA6AgsyAgWKTtLAyL59tc2_kkiphFYvCG0t8g-dvXtda5Jvk8cpME-PRjs5oWXfSEXimN75I3mRiBWHdQzX"/>
+</div>
+<h1 class="font-title-md text-title-md font-bold text-primary dark:text-primary-fixed-dim">Smart Wallet Pro</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all duration-200 active:opacity-70">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</header>
+<main class="max-w-2xl mx-auto px-md mt-sm">
+<!-- Search & Filter Area -->
+<div class="sticky top-[64px] z-40 bg-surface/95 pt-sm pb-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container rounded-xl border-none focus:ring-2 focus:ring-primary transition-all text-body-lg placeholder:text-outline" placeholder="Search merchants or categories..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-sm overflow-x-auto mt-md no-scrollbar pb-xs">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary text-label-caps whitespace-nowrap transition-all flex items-center gap-xs">
+                    All
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant text-label-caps whitespace-nowrap transition-all">
+                    Income
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant text-label-caps whitespace-nowrap transition-all">
+                    Expense
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant text-label-caps whitespace-nowrap transition-all">
+                    Recurring
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-variant text-label-caps whitespace-nowrap transition-all">
+                    Tagged
+                </button>
+</div>
+</div>
+<!-- Transaction Groups -->
+<section class="space-y-lg">
+<!-- Group: Today -->
+<div>
+<h2 class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-sm px-xs">Today</h2>
+<div class="space-y-unit">
+<!-- Transaction Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface group-hover:text-primary transition-colors">Blue Bottle Coffee</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="text-body-sm text-outline">Food & Drink</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-outline">Bank Account</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-error tabular-nums">- $12.50</span>
+<div class="text-[10px] font-label-caps text-outline mt-1">10:45 AM</div>
+</div>
+</div>
+<!-- Transaction Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface group-hover:text-primary transition-colors">Salary Deposit</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="text-body-sm text-outline">Income</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-outline">Direct Deposit</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-on-secondary-container tabular-nums">+ $4,250.00</span>
+<div class="text-[10px] font-label-caps text-outline mt-1">08:00 AM</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Yesterday -->
+<div>
+<h2 class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-sm px-xs">Yesterday</h2>
+<div class="space-y-unit">
+<!-- Transaction Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-on-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface group-hover:text-primary transition-colors">Uber Technologies</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="text-body-sm text-outline">Transport</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-outline">Credit Card</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-error tabular-nums">- $24.85</span>
+<div class="text-[10px] font-label-caps text-outline mt-1">07:15 PM</div>
+</div>
+</div>
+<!-- Transaction Item 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed-dim/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface group-hover:text-primary transition-colors">Apple Store</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="text-body-sm text-outline">Shopping</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-outline">Bank Account</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-error tabular-nums">- $129.00</span>
+<div class="text-[10px] font-label-caps text-outline mt-1">02:30 PM</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Oct 22, 2023 -->
+<div>
+<h2 class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-sm px-xs">October 22, 2023</h2>
+<div class="space-y-unit">
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="font-title-md text-on-surface group-hover:text-primary transition-colors">Pacific Gas & Electric</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="text-body-sm text-outline">Utilities</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-body-sm text-outline">Auto-Pay</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-display text-data-display text-error tabular-nums">- $84.20</span>
+<div class="text-[10px] font-label-caps text-outline mt-1">11:10 AM</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95 z-40">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation Bar (Shell Implementation) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-sm py-xs pb-safe bg-surface-container dark:bg-on-surface-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container dark:bg-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-caps text-[10px] mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-caps text-[10px] mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-[10px] mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-transform duration-150 scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple Interaction Logic
+        document.querySelectorAll('button, div[role="button"]').forEach(el => {
+            el.addEventListener('click', () => {
+                // Future implementation for transaction details
+                console.log('Interaction detected on:', el);
+            });
+        });
+
+        // Filter chip selection logic
+        const chips = document.querySelectorAll('.flex.gap-sm.overflow-x-auto button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-surface-container', 'text-on-surface-variant');
+                });
+                chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                chip.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+    </script>
+</body></html>
