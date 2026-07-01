@@ -158,24 +158,30 @@ public class ScanActivity extends AppCompatActivity {
     }
 
     private void route(ParsedReceipt receipt) {
-        showProcessing(false);
-        Intent i = new Intent(this, ExpenseDetailActivity.class);
-        if (receipt.merchantName != null)
-            i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_MERCHANT, receipt.merchantName);
-        if (receipt.totalAmountMinor != null)
-            i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_AMOUNT_MINOR, receipt.totalAmountMinor);
-        if (receipt.currency != null)
-            i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_CURRENCY, receipt.currency);
-        if (receipt.date != null)
-            i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_DATE, receipt.date);
-        i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_CONFIDENCE, receipt.overallConfidence());
-        startActivity(i);
-        finish();
+        // ReceiptScanner delivers callbacks on a background executor; touch views on the UI thread.
+        runOnUiThread(() -> {
+            showProcessing(false);
+            Intent i = new Intent(this, ExpenseDetailActivity.class);
+            if (receipt.merchantName != null)
+                i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_MERCHANT, receipt.merchantName);
+            if (receipt.totalAmountMinor != null)
+                i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_AMOUNT_MINOR, receipt.totalAmountMinor);
+            if (receipt.currency != null)
+                i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_CURRENCY, receipt.currency);
+            if (receipt.date != null)
+                i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_DATE, receipt.date);
+            i.putExtra(ExpenseDetailActivity.EXTRA_PARSED_CONFIDENCE, receipt.overallConfidence());
+            startActivity(i);
+            finish();
+        });
     }
 
     private void fail() {
-        showProcessing(false);
-        Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
+        // Callback arrives off the main thread; showProcessing and Toast must run on it.
+        runOnUiThread(() -> {
+            showProcessing(false);
+            Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
+        });
     }
 
     private void showProcessing(boolean show) {
