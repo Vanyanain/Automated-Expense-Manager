@@ -90,6 +90,8 @@ public abstract class ExpenseDatabase extends RoomDatabase {
         if (INSTANCE == null) {
             synchronized (ExpenseDatabase.class) {
                 if (INSTANCE == null) {
+                    // sqlcipher-android does not auto-load its native lib; load it before opening.
+                    System.loadLibrary("sqlcipher");
                     // SQLCipher wants a byte[] passphrase; convert without keeping a String copy.
                     byte[] bytes = new String(passphrase).getBytes(java.nio.charset.StandardCharsets.UTF_8);
                     SupportOpenHelperFactory factory = new SupportOpenHelperFactory(bytes);

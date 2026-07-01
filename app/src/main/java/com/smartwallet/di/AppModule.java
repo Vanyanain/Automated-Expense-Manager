@@ -19,9 +19,7 @@ import com.smartwallet.ml.ReceiptParser;
 import com.smartwallet.ml.ReceiptScanner;
 import com.smartwallet.security.PassphraseProvider;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import javax.inject.Singleton;
 
@@ -66,14 +64,17 @@ public class AppModule {
     @Provides @Singleton
     static CategoryClassifier provideClassifier(MerchantRuleDao merchantRuleDao,
                                                 CategoryDao categoryDao) {
-        // Bootstrap the in-memory classifier with persisted user overrides.
-        Map<String, String> overrides = new HashMap<>();
-        List<MerchantRuleEntity> rules = merchantRuleDao.getAllSync();
-        for (MerchantRuleEntity r : rules) {
-            var cat = categoryDao.getByIdSync(r.categoryId);
-            if (cat != null) overrides.put(r.normalizedName, cat.name);
-        }
-        return new CategoryClassifier(overrides);
+        // This provider may run on the main thread (injected when the dashboard is created),
+        // so bootstrap the persisted user overrides off-thread — Room forbids main-thread queries.
+        CategoryClassifier classifier = new CategoryClassifier();
+        new Thread(() -> {
+            List<MerchantRuleEntity> rules = merchantRuleDao.getAllSync();
+            for (MerchantRuleEntity r : rules) {
+                var cat = categoryDao.getByIdSync(r.categoryId);
+                if (cat != null) classifier.learn(r.normalizedName, cat.name);
+            }
+        }, "classifier-bootstrap").start();
+        return classifier;
     }
 
     @Provides @Singleton

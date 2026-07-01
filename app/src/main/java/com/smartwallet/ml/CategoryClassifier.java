@@ -123,7 +123,8 @@ public class CategoryClassifier {
     }
 
     /** User/learned overrides: normalizedMerchantName → categoryName. */
-    private final Map<String, String> overrides = new HashMap<>();
+    // Concurrent: populated from a background thread at startup while classify() may read on the UI thread.
+    private final Map<String, String> overrides = new java.util.concurrent.ConcurrentHashMap<>();
 
     public CategoryClassifier() { }
 
