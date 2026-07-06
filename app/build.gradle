@@ -39,11 +39,15 @@ android {
             buildConfigField "String", "API_BASE_URL", "\"http://10.0.2.2:8080/\""
         }
         release {
-            minifyEnabled true
-            shrinkResources true
+            // R8 minification is disabled: the R8 build in the current toolchain
+            // crashes with an internal ConcurrentModificationException on this
+            // project. Re-enable once the toolchain is updated. proguard-rules.pro
+            // is kept so re-enabling is a one-line change.
+            minifyEnabled false
+            shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug // replace with release signing in CI
-            // Set this to your deployed Azure App Service URL.
+            signingConfig signingConfigs.debug // replace with real release signing before Play upload
+            // Set this to your deployed backend URL.
             buildConfigField "String", "API_BASE_URL", "\"https://smartwallet-api.azurewebsites.net/\""
         }
     }
