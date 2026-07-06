@@ -11,6 +11,21 @@ runs end-to-end.
 
 ---
 
+## Screenshots
+
+Captured on a Pixel emulator (debug build).
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png"   width="23%" alt="Dashboard — monthly total, spend-by-category donut" />
+  <img src="docs/screenshots/expenses.png"    width="23%" alt="Expenses list with search and filters" />
+  <img src="docs/screenshots/add-expense.png" width="23%" alt="Add / edit expense form" />
+  <img src="docs/screenshots/analytics.png"   width="23%" alt="Analytics — month comparison and category trends" />
+</p>
+
+<p align="center"><sub>Dashboard&nbsp;·&nbsp;Expenses&nbsp;·&nbsp;Add / edit expense&nbsp;·&nbsp;Analytics</sub></p>
+
+---
+
 ## Current status
 
 **All phases implemented — the app builds, installs, and runs end-to-end**
