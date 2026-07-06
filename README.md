@@ -4,25 +4,43 @@ Android receipt-scanning expense manager with ML Kit OCR, Room (SQLite + SQLCiph
 MPAndroidChart, Firebase Auth, and an optional Azure-hosted helper backend on
 the student free tier.
 
-The project is organized as **one buildable Android project** with the
-implementation plan split across six phase folders under
-[`phases/`](phases/README.md). Phase 1 is complete and verified; Phases 2–6
-are planned and documented.
+The project is organized as **one buildable Android project**. It was
+originally planned across six phases (documented under
+[`phases/`](phases/README.md)); all six are now implemented and the app
+runs end-to-end.
 
 ---
 
 ## Current status
 
-| Phase | Status | Tests |
-|-------|--------|-------|
-| 1 — Foundation | **complete** | 78/78 passing |
-| 2 — Core features | planned | — |
-| 3 — Auth & cloud | planned | — |
-| 4 — Advanced | planned | — |
-| 5 — Smart & polish | planned | — |
-| 6 — Test & deploy | planned | — |
+**All phases implemented — the app builds, installs, and runs end-to-end**
+(verified on a Pixel emulator: Google/email sign-in → dashboard →
+receipt scan via ML Kit OCR → save to the encrypted DB → live dashboard
+totals and category chart).
 
-See [`phases/README.md`](phases/README.md) for the full overview.
+| Phase | Status |
+|-------|--------|
+| 1 — Foundation (ML, data, security) | ✅ implemented |
+| 2 — Core features (UI, expenses, dashboard) | ✅ implemented |
+| 3 — Auth & cloud (Firebase, backup) | ✅ implemented |
+| 4 — Advanced (splits, savings, subscriptions) | ✅ implemented |
+| 5 — Smart & polish (insights, widgets, voice) | ✅ implemented |
+| 6 — Test & deploy | ✅ 130 JVM unit tests passing |
+
+139 Java source files across 18 UI modules. See
+[`phases/README.md`](phases/README.md) for the original phase breakdown.
+
+### Running it
+
+1. Open the project in Android Studio and let Gradle sync.
+2. Drop a real Firebase `google-services.json` into `app/` (register both
+   `com.smartwallet` and `com.smartwallet.debug`; enable Google + Email
+   sign-in). It is gitignored and never committed.
+3. Run on an emulator or a device: `./gradlew :app:installDebug`.
+
+The Spring Boot backend under [`backend/`](backend/) is **optional** — the
+app is offline-first and fully usable without it (it only adds currency
+rates and encrypted cloud backup).
 
 ---
 
