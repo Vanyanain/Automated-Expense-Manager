@@ -1,0 +1,5 @@
+# Standalone HTML mockups / prototype — exclude from GitHub language stats.
+web-prototype/**  linguist-documentation
+*.html            linguist-documentation
+# Gradle wrapper is vendored tooling.
+gradle/wrapper/** linguist-vendored
