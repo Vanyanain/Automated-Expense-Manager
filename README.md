@@ -4,6 +4,9 @@ Android receipt-scanning expense manager with ML Kit OCR, Room (SQLite + SQLCiph
 MPAndroidChart, Firebase Auth, and an optional Azure-hosted helper backend on
 the student free tier.
 
+**📥 Download the app:** [latest release](https://github.com/Vanyanain/Automated-Expense-Manager/releases/latest)
+— grab `SmartWalletPro-v1.0.0.apk`, enable *Install unknown apps*, and open it (Android 8.0+).
+
 The project is organized as **one buildable Android project**. It was
 originally planned across six phases (documented under
 [`phases/`](phases/README.md)); all six are now implemented and the app
