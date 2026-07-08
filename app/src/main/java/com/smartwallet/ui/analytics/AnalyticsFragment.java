@@ -11,7 +11,6 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.github.mikephil.charting.charts.BarChart;
-import com.github.mikephil.charting.charts.HorizontalBarChart;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
@@ -34,7 +33,7 @@ public class AnalyticsFragment extends Fragment {
 
     private AnalyticsViewModel vm;
     private BarChart barChart;
-    private HorizontalBarChart categoryChart;
+    private BarChart categoryChart;
     private final Map<Long, String> categoryNames = new HashMap<>();
 
     @Nullable
@@ -66,8 +65,11 @@ public class AnalyticsFragment extends Fragment {
                 labels.add(months.get(i).label);
             }
             BarDataSet set = new BarDataSet(entries, "Monthly spend");
-            set.setColor(CategoryColors.forName("Freelance"));
-            set.setDrawValues(false);
+            set.setColor(requireContext().getColor(R.color.primary));
+            set.setDrawValues(true);
+            set.setValueTextSize(11f);
+            set.setValueTextColor(themeOnSurfaceVariant());
+            set.setValueFormatter(rupeeFormatter());
             BarData data = new BarData(set);
             data.setBarWidth(0.5f);
             barChart.setData(data);
@@ -103,12 +105,17 @@ public class AnalyticsFragment extends Fragment {
         }
         BarDataSet set = new BarDataSet(entries, "By category");
         set.setColors(colors);
-        set.setDrawValues(false);
+        set.setDrawValues(true);
+        set.setValueTextSize(11f);
+        set.setValueTextColor(themeOnSurfaceVariant());
+        set.setValueFormatter(rupeeFormatter());
         BarData data = new BarData(set);
         data.setBarWidth(0.6f);
         categoryChart.setData(data);
         categoryChart.getXAxis().setValueFormatter(new IndexAxisValueFormatter(labels));
         categoryChart.getXAxis().setLabelCount(labels.size());
+        // Long category names overlap when several bars share the axis.
+        categoryChart.getXAxis().setLabelRotationAngle(labels.size() > 3 ? -30f : 0f);
         categoryChart.invalidate();
         categoryChart.animateY(600);
     }
@@ -119,14 +126,32 @@ public class AnalyticsFragment extends Fragment {
         chart.setDrawGridBackground(false);
         chart.getAxisRight().setEnabled(false);
         chart.setFitBars(true);
+        chart.setTouchEnabled(false);
+        chart.setNoDataText(getString(R.string.no_data_yet));
+        chart.setNoDataTextColor(themeOnSurfaceVariant());
         XAxis x = chart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
         x.setDrawGridLines(false);
+        x.setDrawAxisLine(false);
         x.setGranularity(1f);
+        x.setTextSize(11f);
         x.setTextColor(themeOnSurfaceVariant());
-        chart.getAxisLeft().setTextColor(themeOnSurfaceVariant());
-        chart.getAxisLeft().setDrawGridLines(true);
-        chart.getAxisLeft().setGridColor(0x22888888);
+        com.github.mikephil.charting.components.YAxis y = chart.getAxisLeft();
+        y.setTextColor(themeOnSurfaceVariant());
+        y.setDrawAxisLine(false);
+        y.setAxisMinimum(0f);
+        y.setGridColor(0x1F000000);
+        y.enableGridDashedLine(8f, 8f, 0f);
+        y.setValueFormatter(rupeeFormatter());
+        y.setSpaceTop(24f);
+    }
+
+    private com.github.mikephil.charting.formatter.ValueFormatter rupeeFormatter() {
+        return new com.github.mikephil.charting.formatter.ValueFormatter() {
+            @Override public String getFormattedValue(float value) {
+                return com.smartwallet.util.MoneyUtil.symbol("INR") + (int) value;
+            }
+        };
     }
 
     private int themeOnSurfaceVariant() {

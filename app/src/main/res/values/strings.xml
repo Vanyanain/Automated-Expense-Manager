@@ -19,6 +19,7 @@
     <string name="top_merchants">Top merchants</string>
     <string name="no_data_yet">No data yet</string>
     <string name="no_expenses_hint">Tap + to scan a receipt or add an expense.</string>
+    <string name="empty_expenses_title">No expenses yet</string>
 
     <!-- Scan -->
     <string name="scan_title">Scan receipt</string>

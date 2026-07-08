@@ -1,6 +1,5 @@
 package com.smartwallet.ui.expenses;
 
-import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,21 +73,27 @@ public class ExpensesAdapter extends ListAdapter<ExpenseEntity, ExpensesAdapter.
         h.amount.setTextColor(h.itemView.getContext().getColor(
                 e.isIncome ? R.color.income : R.color.on_surface));
 
-        GradientDrawable dot = (GradientDrawable) h.dot.getBackground().mutate();
-        dot.setColor(CategoryColors.forName(catName));
+        // Icon badge: category icon on a soft tint of its color.
+        int color = CategoryColors.forName(catName);
+        h.badgeBg.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                (color & 0x00FFFFFF) | 0x22000000)); // ~13% alpha wash
+        h.icon.setImageResource(com.smartwallet.ui.common.CategoryIcons.forName(catName));
+        h.icon.setImageTintList(android.content.res.ColorStateList.valueOf(color));
 
         h.itemView.setOnClickListener(v -> onClick.onClick(e));
     }
 
     static class VH extends RecyclerView.ViewHolder {
         final TextView merchant, categoryDate, amount;
-        final View dot;
+        final View badgeBg;
+        final android.widget.ImageView icon;
         VH(@NonNull View v) {
             super(v);
             merchant = v.findViewById(R.id.text_merchant);
             categoryDate = v.findViewById(R.id.text_category_date);
             amount = v.findViewById(R.id.text_amount);
-            dot = v.findViewById(R.id.color_dot);
+            badgeBg = v.findViewById(R.id.icon_badge_bg);
+            icon = v.findViewById(R.id.icon_category);
         }
     }
 }

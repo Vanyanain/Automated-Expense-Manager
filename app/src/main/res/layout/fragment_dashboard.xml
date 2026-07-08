@@ -14,11 +14,12 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header -->
+        <!-- Header row: app name + actions -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -26,8 +27,9 @@
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:text="@string/this_month"
-                android:textAppearance="@style/TextAppearance.SmartWallet.Caption" />
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.SmartWallet.SectionTitle"
+                android:textSize="20sp" />
 
             <ImageButton
                 android:id="@+id/button_more"
@@ -48,32 +50,52 @@
                 app:tint="@color/on_surface_variant" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/text_total_spent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="—"
-            android:textAppearance="@style/TextAppearance.SmartWallet.Display"
-            android:textSize="40sp" />
-
-        <!-- Income / Net row -->
+        <!-- Hero: monthly spend + income/net on a gradient card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:weightSum="2">
+            android:background="@drawable/bg_hero_gradient"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="20dp">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.SmartWallet.Card"
-                android:layout_width="0dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp">
+                android:text="@string/this_month"
+                android:textAllCaps="true"
+                android:letterSpacing="0.1"
+                android:textColor="#B3FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/text_total_spent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="—"
+                android:textColor="@color/white"
+                android:textSize="42sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="14dp"
+                android:background="#26FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
@@ -81,7 +103,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/total_income"
-                        android:textAppearance="@style/TextAppearance.SmartWallet.Caption" />
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.08"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/text_income"
@@ -89,29 +114,32 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="—"
-                        android:textColor="@color/income"
-                        android:textSize="20sp"
+                        android:textColor="#A9F0CE"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.SmartWallet.Card"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp">
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginVertical="2dp"
+                    android:background="#26FFFFFF" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/net_balance"
-                        android:textAppearance="@style/TextAppearance.SmartWallet.Caption" />
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.08"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="11sp" />
 
                     <TextView
                         android:id="@+id/text_net"
@@ -119,11 +147,11 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="—"
-                        android:textColor="@color/on_surface"
-                        android:textSize="20sp"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Phase 5: drafts review banner (shown only when count > 0) -->
@@ -200,7 +228,7 @@
                     </LinearLayout>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_voice_add"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:icon="@drawable/ic_mic"

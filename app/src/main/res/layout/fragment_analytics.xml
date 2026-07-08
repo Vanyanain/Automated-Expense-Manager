@@ -55,10 +55,10 @@
                     android:text="@string/category_trends"
                     android:textAppearance="@style/TextAppearance.SmartWallet.SectionTitle" />
 
-                <com.github.mikephil.charting.charts.HorizontalBarChart
+                <com.github.mikephil.charting.charts.BarChart
                     android:id="@+id/category_bar_chart"
                     android:layout_width="match_parent"
-                    android:layout_height="300dp"
+                    android:layout_height="260dp"
                     android:layout_marginTop="12dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

@@ -184,13 +184,14 @@ public class DashboardFragment extends Fragment {
                 lineChart.invalidate();
                 return;
             }
+            int brand = requireContext().getColor(R.color.primary);
             LineDataSet set = new LineDataSet(entries, "Daily");
-            set.setColor(CategoryColors.forName("Education"));
+            set.setColor(brand);
             set.setLineWidth(2.5f);
             set.setDrawCircles(false);
             set.setMode(LineDataSet.Mode.CUBIC_BEZIER);
             set.setDrawFilled(true);
-            set.setFillColor(CategoryColors.forName("Education"));
+            set.setFillColor(brand);
             set.setFillAlpha(40);
             set.setDrawValues(false);
             lineChart.setData(new LineData(set));
@@ -220,15 +221,18 @@ public class DashboardFragment extends Fragment {
 
         List<PieEntry> entries = new ArrayList<>();
         List<Integer> colors = new ArrayList<>();
+        long totalMinor = 0;
         for (com.smartwallet.data.model.CategoryTotal ct : breakdown) {
             String name = ct.categoryId == null ? "Other"
                     : categoryNames.getOrDefault(ct.categoryId, "Other");
             entries.add(new PieEntry(ct.totalMinor / 100f, name));
             colors.add(CategoryColors.forName(name));
+            totalMinor += ct.totalMinor;
         }
         PieDataSet set = new PieDataSet(entries, "");
         set.setColors(colors);
-        set.setSliceSpace(2f);
+        set.setSliceSpace(3f);
+        set.setSelectionShift(4f);
         set.setValueTextColor(0xFFFFFFFF);
         set.setValueTextSize(11f);
         set.setValueFormatter(new ValueFormatter() {
@@ -236,6 +240,17 @@ public class DashboardFragment extends Fragment {
                 return MoneyUtil.symbol(CURRENCY) + (int) value;
             }
         });
+        // Center label: total spend inside the donut hole.
+        android.text.SpannableString center = new android.text.SpannableString(
+                MoneyUtil.format(totalMinor, CURRENCY) + "\ntotal");
+        int split = center.length() - "total".length();
+        center.setSpan(new android.text.style.RelativeSizeSpan(1.5f), 0, split - 1, 0);
+        center.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, split - 1, 0);
+        center.setSpan(new android.text.style.ForegroundColorSpan(
+                requireContext().getColor(R.color.on_surface)), 0, split - 1, 0);
+        center.setSpan(new android.text.style.ForegroundColorSpan(
+                requireContext().getColor(R.color.on_surface_variant)), split, center.length(), 0);
+        pieChart.setCenterText(center);
         pieChart.setData(new PieData(set));
         pieChart.invalidate();
         pieChart.animateY(600);
@@ -245,14 +260,21 @@ public class DashboardFragment extends Fragment {
         pieChart.setUsePercentValues(false);
         pieChart.setDrawHoleEnabled(true);
         pieChart.setHoleColor(0x00000000);
-        pieChart.setHoleRadius(58f);
-        pieChart.setTransparentCircleRadius(61f);
+        pieChart.setHoleRadius(62f);
+        pieChart.setTransparentCircleRadius(66f);
         pieChart.setDrawEntryLabels(false);
+        pieChart.setCenterTextSize(14f);
+        pieChart.setExtraOffsets(0f, 4f, 0f, 4f);
         Description d = new Description(); d.setText("");
         pieChart.setDescription(d);
         Legend l = pieChart.getLegend();
         l.setEnabled(true);
         l.setWordWrapEnabled(true);
+        l.setForm(Legend.LegendForm.CIRCLE);
+        l.setFormSize(9f);
+        l.setTextSize(12f);
+        l.setXEntrySpace(14f);
+        l.setYEntrySpace(4f);
         l.setTextColor(themeOnSurfaceVariant());
     }
 
@@ -261,11 +283,24 @@ public class DashboardFragment extends Fragment {
         lineChart.getDescription().setEnabled(false);
         lineChart.getLegend().setEnabled(false);
         lineChart.setDrawGridBackground(false);
+        lineChart.setTouchEnabled(false);
         XAxis x = lineChart.getXAxis();
         x.setPosition(XAxis.XAxisPosition.BOTTOM);
         x.setDrawGridLines(false);
+        x.setDrawAxisLine(false);
         x.setTextColor(themeOnSurfaceVariant());
-        lineChart.getAxisLeft().setTextColor(themeOnSurfaceVariant());
+        x.setGranularity(1f);
+        com.github.mikephil.charting.components.YAxis y = lineChart.getAxisLeft();
+        y.setTextColor(themeOnSurfaceVariant());
+        y.setDrawAxisLine(false);
+        y.setGridColor(0x1F000000);
+        y.enableGridDashedLine(8f, 8f, 0f);
+        y.setAxisMinimum(0f);
+        y.setValueFormatter(new ValueFormatter() {
+            @Override public String getFormattedValue(float value) {
+                return MoneyUtil.symbol(CURRENCY) + (int) value;
+            }
+        });
         lineChart.setExtraBottomOffset(8f);
     }
 
