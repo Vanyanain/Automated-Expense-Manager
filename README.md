@@ -62,6 +62,69 @@ rates and encrypted cloud backup).
 
 ---
 
+## Architecture
+
+MVVM + Repository pattern. The ViewModel never knows *where* data comes from —
+the Repository is the single source of truth and decides between the encrypted
+local database and the optional backend, which is what makes the app
+offline-first.
+
+```mermaid
+flowchart TB
+    subgraph UI["UI Layer — Activities / Fragments + Material 3"]
+        A1["DashboardFragment"]
+        A2["ExpensesFragment"]
+        A3["ScanActivity"]
+        A4["AnalyticsFragment"]
+    end
+
+    subgraph VM["ViewModel Layer — AndroidX Lifecycle"]
+        V1["DashboardViewModel"]
+        V2["ExpensesViewModel"]
+    end
+
+    subgraph REPO["Repository Layer — single source of truth"]
+        R1["ExpenseRepository"]
+        R2["AuthRepository"]
+        R3["ExchangeRate / Backup repos"]
+    end
+
+    subgraph DATA["Data Sources"]
+        DB["Room DAOs<br/>over SQLCipher<br/>(AES-encrypted SQLite)"]
+        NET["Retrofit + OkHttp"]
+    end
+
+    subgraph ML["ML / Domain Layer"]
+        M1["ReceiptScanner<br/>(ML Kit OCR, on-device)"]
+        M2["ReceiptParser<br/>(heuristics)"]
+        M3["CategoryClassifier"]
+    end
+
+    subgraph INFRA["Cross-cutting"]
+        SEC["PassphraseProvider<br/>+ Android Keystore"]
+        DI["Hilt (Dagger) DI"]
+        WM["WorkManager<br/>(recurring, backup, FX)"]
+    end
+
+    BE["Spring Boot backend<br/>(optional: FX rates + encrypted backup)"]
+
+    UI -->|"observe LiveData"| VM
+    VM -->|"calls"| REPO
+    REPO --> DB
+    REPO --> NET
+    NET -.->|"optional"| BE
+    A3 --> M1 --> M2 --> M3 --> REPO
+    SEC -. "unlocks" .-> DB
+    DI -. "provides" .-> REPO
+    WM --> REPO
+```
+
+**Scan pipeline:** CameraX capture → ML Kit OCR (on-device) → `ReceiptParser`
+→ `CategoryClassifier` → prefilled form → Room (encrypted) → dashboard updates
+reactively via LiveData.
+
+---
+
 ## What Phase 1 delivers
 
 The project should import into Android Studio, sync Gradle, and compile
