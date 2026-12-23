@@ -160,43 +160,34 @@ Full Phase 1 file inventory is in
 
 ## Project structure
 
-```
-SmartWalletPro/
-├── README.md                    ← you are here
-├── build.gradle                 (project)
-├── settings.gradle
-├── gradle.properties
-│
-├── app/                         ← single Android module (all phases build into this)
-│   ├── build.gradle
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   ├── java/com/smartwallet/
-│       │   │   ├── SmartWalletApp.java
-│       │   │   ├── data/        (entities, DAOs, database, repository, models)
-│       │   │   ├── ml/          (ReceiptParser, ReceiptScanner, CategoryClassifier)
-│       │   │   ├── di/          (Hilt AppModule)
-│       │   │   ├── security/    (PassphraseProvider)
-│       │   │   ├── util/        (MoneyUtil, DateUtil)
-│       │   │   ├── ui/          (stubs, filled by Phase 2)
-│       │   │   └── receivers/   (stubs, filled by Phases 4–5)
-│       │   └── res/             (added by Phase 2)
-│       ├── test/                (JVM unit tests)
-│       └── androidTest/         (Espresso, added by Phase 6)
-│
-├── backend/                     ← Spring Boot for Azure (added by Phase 3)
-│
-├── docs/                        ← architecture, runbook (added by Phase 6)
-│
-└── phases/                      ← documentation-only phase split
-    ├── README.md                (overview, status table)
-    ├── Phase1/                  (complete — README + MANIFEST)
-    ├── Phase2/                  (planned — README)
-    ├── Phase3/                  (planned — README)
-    ├── Phase4/                  (planned — README)
-    ├── Phase5/                  (planned — README)
-    └── Phase6/                  (planned — README)
+```mermaid
+flowchart LR
+    ROOT["SmartWalletPro/"]
+
+    ROOT --> APP["app/ — Android module"]
+    ROOT --> BE["backend/ — Spring Boot (optional)"]
+    ROOT --> DOCS["docs/ — screenshots + cheat sheet"]
+    ROOT --> WEB["web-prototype/ — HTML mockups"]
+    ROOT --> PH["phases/ — phase docs"]
+    ROOT --> MISC0["gradle/ · legal/ · store/"]
+
+    APP --> MAIN["src/main/"]
+    APP --> TEST["src/test/ — 130 JVM unit tests"]
+    APP --> ITEST["src/androidTest/ — Espresso"]
+
+    MAIN --> JAVA["java/com/smartwallet/"]
+    MAIN --> RES["res/ — Material 3 layouts + drawables"]
+    MAIN --> MAN["AndroidManifest.xml"]
+
+    JAVA --> DATA["data/ — local (dao, entity, converter), remote, repository, model"]
+    JAVA --> ML["ml/ — ReceiptParser, ReceiptScanner, CategoryClassifier, AnomalyDetector"]
+    JAVA --> UIX["ui/ — 18 feature modules (dashboard, expenses, scan, analytics, ...)"]
+    JAVA --> DI["di/ — Hilt AppModule"]
+    JAVA --> SEC["security/ — PassphraseProvider"]
+    JAVA --> WORK["workers/ — WorkManager jobs"]
+    JAVA --> INFRA["receivers/ · services/ · widgets/ · util/"]
+
+    BE --> BEC["controller/ — Backup, Rates, PdfReport"]
 ```
 
 ---
